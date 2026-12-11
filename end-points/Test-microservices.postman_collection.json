@@ -1,0 +1,1125 @@
+{
+  "info": {
+    "_postman_id": "3fa012b5-0519-4956-8eb4-38c6bade5e16",
+    "name": "Test-microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57703214"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "authentication",
+                "value": "demo1|123456789"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/auth/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/auth/logout",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"signonName\": \"demo4\",\r\n    \"fullName\": \"user demo4\",\r\n    \"password\": \"123456789\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/auth/users",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "auth",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "files-upload",
+      "item": [
+        {
+          "name": "files-upload",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1b8d14-ecbc-49d0-a0fa-1e86a8b27a6f"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1f3071-ed80-4430-8961-7d74ea3031c2"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/files/upload",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "files",
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "file-load",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/files/6a638a2e-3cbd-4c95-8bbb-fc1f93c009d0.jpg",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "files",
+                "6a638a2e-3cbd-4c95-8bbb-fc1f93c009d0.jpg"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "sys-user",
+      "item": [
+        {
+          "name": "list",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-user",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "detail",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer VNVnEDpwgz3C1auc6dMttF1tjcp-cdmWG1ZaF4m90m4"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-user/2af757811216f55d7d555b8210885cde",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-user",
+                "2af757811216f55d7d555b8210885cde"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"signonName\": \"demo3\",\r\n    \"fullName\": \"user demo3\",\r\n    \"password\": \"123456789\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-user",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"signonName\": \"demo1\",\r\n    \"fullName\": \"user demo1\",\r\n    \"password\": \"123456789\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-user/f32edea93dc9df6693bb9c57a942a3d6",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-user",
+                "f32edea93dc9df6693bb9c57a942a3d6"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "sys-branch",
+      "item": [
+        {
+          "name": "list",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-branch",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-branch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "detail",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer VNVnEDpwgz3C1auc6dMttF1tjcp-cdmWG1ZaF4m90m4"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-branch/KH00118d9b5e082",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-branch",
+                "KH00118d9b5e082"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"shortName\": \"B0002\",\r\n    \"fullName\": \"BRANCH 2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-branch",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-branch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"idBranch\": \"KH00118d9b5e082\",\r\n    \"shortName\": \"B0001\",\r\n    \"fullName\": \"BRANCH 1\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-branch/KH00118d9b5e082",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-branch",
+                "KH00118d9b5e082"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "sys-currency",
+      "item": [
+        {
+          "name": "list",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-currency",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-currency"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "detail",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer VNVnEDpwgz3C1auc6dMttF1tjcp-cdmWG1ZaF4m90m4"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-currency/USD",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-currency",
+                "USD"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"idCurrency\": \"KHR\",\r\n    \"fullName\": \"KHMER REIL\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-currency",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-currency"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{session_express}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fullName\": \"KHMER REIL\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/v1.0.1/sys-currency/KHR",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "v1.0.1",
+                "sys-currency",
+                "KHR"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "back-office",
+      "item": [
+        {
+          "name": "acquisition",
+          "item": [
+            {
+              "name": "list",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{session_express}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-acquisition",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-acquisition"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "detail",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{session_express}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer VNVnEDpwgz3C1auc6dMttF1tjcp-cdmWG1ZaF4m90m4"
+                  }
+                ],
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-acquisition/USD",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-acquisition",
+                    "USD"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{session_express}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"header\": {\r\n\r\n    },\r\n    \"body\": {\r\n        \"id_acquisition\": \"20261211-002\",\r\n        \"giving_name\": \"CHHEM\",\r\n        \"full_name\": \"RAKSMEY\",\r\n        \"giving_name_kh\": \"ឆែម\",\r\n        \"full_name_kh\": \"រស្មី\",\r\n        \"short_name\": \"CHHEM RAKSMEY\",\r\n        \"mnemonic\": \"MCRA970211\",\r\n        \"id_gender\": \"MALE\",\r\n        \"birth_date\": \"1997-02-11\",\r\n        \"birth_village\": \"0102030405\",\r\n        \"birth_street\": \"N/A\",\r\n        \"birth_house\": \"N/A\",\r\n        \"current_village\": \"02030405\",\r\n        \"current_street\": \"N/A\",\r\n        \"current_house\": \"N/A\",\r\n        \"current_postal_code\": \"12345\",\r\n        \"current_pin_address\": \"123456, 123456\",\r\n        \"occupation\": \"IT\",\r\n        \"total_monthly_income\": \"450.00\",\r\n        \"id_nationality\": \"KHM\",\r\n        \"legal_doc_name\": \"NATIONAL.ID.CARD\",\r\n        \"legal_doc_no\": \"010123456789\",\r\n        \"legal_doc_holder_name\": \"CHHEM RAKSMEY\",\r\n        \"legal_doc_date_expire\": \"2030-12-31\",\r\n        \"legal_doc_issue_by\": \"GOVERMENT\"\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-acquisition",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-acquisition"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{session_express}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"header\": {\r\n\r\n    },\r\n    \"body\": {\r\n        \"giving_name\": \"CHHEM\",\r\n        \"full_name\": \"RAKSMEY\",\r\n        \"giving_name_kh\": \"ឆែម\",\r\n        \"full_name_kh\": \"រស្មី\",\r\n        \"short_name\": \"CHHEM RAKSMEY\",\r\n        \"mnemonic\": \"MCRA970211\",\r\n        \"id_gender\": \"MALE\",\r\n        \"birth_date\": \"1997-02-11\",\r\n        \"birth_village\": \"0102030405\",\r\n        \"birth_street\": \"N/A\",\r\n        \"birth_house\": \"N/A\",\r\n        \"current_village\": \"02030405\",\r\n        \"current_street\": \"N/A\",\r\n        \"current_house\": \"N/A\",\r\n        \"current_postal_code\": \"12345\",\r\n        \"current_pin_address\": \"123456, 123456\",\r\n        \"occupation\": \"IT\",\r\n        \"total_monthly_income\": \"450.00\",\r\n        \"id_nationality\": \"KHM\",\r\n        \"legal_doc_name\": \"NATIONAL.ID.CARD\",\r\n        \"legal_doc_no\": \"010123456789\",\r\n        \"legal_doc_holder_name\": \"CHHEM RAKSMEY\",\r\n        \"legal_doc_date_expire\": \"2030-12-31\",\r\n        \"legal_doc_issue_by\": \"GOVERMENT\"\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-acquisition/20261211-001",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-acquisition",
+                    "20261211-001"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "acquisition_request",
+          "item": [
+            {
+              "name": "list",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{session_express}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-acquisition-request",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-acquisition-request"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "detail",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{session_express}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer VNVnEDpwgz3C1auc6dMttF1tjcp-cdmWG1ZaF4m90m4"
+                  }
+                ],
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-acquisition-request/USD",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-acquisition-request",
+                    "USD"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{session_express}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"header\": {},\r\n    \"body\": {\r\n        \"id_branch\": \"KH0010002\",\r\n        \"id_dealer\": \"DLR263450001\",\r\n        \"id_officer\": \"263450001\",\r\n        \"id_product\": \"PRD-LOAN-MOVEABLE-CAR\",\r\n        \"id_collat_type\": \"MOVEABLE-CAR-PLAT-NO\",\r\n        \"collat_full_name\": \"TOYOTA PURISE YEAR 2026\",\r\n        \"collat_issue_no\": \"ABC123456789\",\r\n        \"collat_issue_date\": \"2026-09-12\",\r\n        \"collat_market_value\": \"45600.00\",\r\n        \"collat_currency\": \"USD\",\r\n        \"collat_remark\": \"TEST ADD COLLATERAL\",\r\n        \"req_amount\": \"40000.00\",\r\n        \"req_down_payment\": \"5600.00\",\r\n        \"req_currency\": \"USD\",\r\n        \"req_term\": \"24\",\r\n        \"req_remark\": \"TEST CREATE NEW LOAN REQUEST\"\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-acquisition-request",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-acquisition-request"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{session_express}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"header\": {},\r\n    \"body\": {\r\n        \"id_branch\": \"KH0010003\",\r\n        \"id_dealer\": \"DLR263450001\",\r\n        \"id_officer\": \"263450001\",\r\n        \"id_product\": \"PRD-LOAN-MOVEABLE-CAR\",\r\n        \"id_collat_type\": \"MOVEABLE-CAR-PLAT-NO\",\r\n        \"collat_full_name\": \"TOYOTA PURISE YEAR 2026\",\r\n        \"collat_issue_no\": \"ABC123456789\",\r\n        \"collat_issue_date\": \"2026-09-12\",\r\n        \"collat_market_value\": \"45600.00\",\r\n        \"collat_currency\": \"USD\",\r\n        \"collat_remark\": \"TEST ADD COLLATERAL\",\r\n        \"req_amount\": \"40000.00\",\r\n        \"req_down_payment\": \"5600.00\",\r\n        \"req_currency\": \"USD\",\r\n        \"req_term\": \"24\",\r\n        \"req_remark\": \"TEST CREATE NEW LOAN REQUEST\"\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-acquisition-request/LDR26345000013",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-acquisition-request",
+                    "LDR26345000013"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "documents-upload",
+          "item": [
+            {
+              "name": "files-upload",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "files",
+                      "type": "file",
+                      "src": [
+                        "postman-cloud:///1f1b8d14-ecbc-49d0-a0fa-1e86a8b27a6f"
+                      ]
+                    },
+                    {
+                      "key": "files",
+                      "type": "file",
+                      "src": [
+                        "postman-cloud:///1f1f3071-ed80-4430-8961-7d74ea3031c2"
+                      ]
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-documents-upload",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-documents-upload"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "file-load",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:3000/v1.0.1/bck-documents-upload/file/1971e23c-a0e0-4b15-8a7a-a2ae3075ed81",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "v1.0.1",
+                    "bck-documents-upload",
+                    "file",
+                    "1971e23c-a0e0-4b15-8a7a-a2ae3075ed81"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
