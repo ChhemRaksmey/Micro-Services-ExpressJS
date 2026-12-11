@@ -6,7 +6,8 @@ const {
   disconnectDatabase,
   UserSession,
   BckCbcEnquiryMaster,
-  BckCbcEnquiryConsumers
+  BckCbcEnquiryConsumers,
+  BckCbcResult
 } = require("@app/database");
 const serviceCreate = require("./app");
 const service = loadServiceConfig(
@@ -18,7 +19,12 @@ const service = loadServiceConfig(
 async function start() {
   await connectDatabase();
   const server = startServer(
-    serviceCreate(BckCbcEnquiryMaster, BckCbcEnquiryConsumers, UserSession),
+    serviceCreate(
+      BckCbcEnquiryMaster,
+      BckCbcEnquiryConsumers,
+      BckCbcResult,
+      UserSession
+    ),
     service.port,
     "v1.0.1/bck-cbc-enquiry"
   );

@@ -368,6 +368,45 @@ Invoke-RestMethod -Method Get -Uri http://127.0.0.1:3003/health
 
 Unknown routes return HTTP `404`. If a downstream service is unavailable, the gateway returns HTTP `502`.
 
+## Call an external API
+
+Services can use the shared `getJson` utility from `@app/common`:
+
+```js
+const { getJson, HttpRequestError } = require("@app/common");
+
+async function loadUsers() {
+  try {
+    return await getJson("https://api.example.com/users", {
+      headers: {
+        authorization: "Bearer YOUR_TOKEN",
+        accept: "application/json"
+      },
+      timeoutMs: 10_000
+    });
+  } catch (error) {
+    if (error instanceof HttpRequestError) {
+      console.error({
+        message: error.message,
+        status: error.status,
+        url: error.url,
+        responseBody: error.responseBody
+      });
+    }
+
+    throw error;
+  }
+}
+```
+
+`getJson` sends a GET request and parses a JSON response. It accepts:
+
+- `headers`: request headers.
+- `timeoutMs`: request timeout in milliseconds. The default is `10_000`.
+- `signal`: an optional `AbortSignal`.
+
+It throws `HttpRequestError` when the API returns a non-2xx response, returns invalid JSON, or times out. The error includes `status`, `url`, and `responseBody` when available.
+
 ## Run one service
 
 ```powershell

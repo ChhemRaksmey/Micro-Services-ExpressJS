@@ -3,6 +3,10 @@ const createAuthenticationMiddleware = require("./middleware/authentication");
 const createUploadMiddleware = require("./middleware/upload");
 const Validator = require("./validator");
 const {
+  getJson,
+  HttpRequestError
+} = require("./http-client");
+const {
   discoverLocalServices,
   discoverServices,
   loadServiceConfig
@@ -66,6 +70,8 @@ module.exports = {
   discoverLocalServices,
   discoverServices,
   errorHandler,
+  getJson,
+  HttpRequestError,
   notFoundHandler,
   loadServiceConfig,
   startServer,

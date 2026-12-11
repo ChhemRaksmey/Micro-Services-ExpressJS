@@ -5,13 +5,15 @@ const ServiceRoutes = require("./routes");
 function serviceCreate(
   BckCbcEnquiryRepository,
   BckCbcEnquiryConsumersRepository,
+  BckCbcResultRepository,
   sessionRepository
 ) {
 
   const app = createApp();
   const controller = new ServiceController(
     BckCbcEnquiryRepository,
-    BckCbcEnquiryConsumersRepository
+    BckCbcEnquiryConsumersRepository,
+    BckCbcResultRepository
   );
   const routes = new ServiceRoutes(controller, sessionRepository);
 
