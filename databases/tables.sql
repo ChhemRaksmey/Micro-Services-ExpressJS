@@ -1,5 +1,4 @@
 
-
 DROP TABLE IF EXISTS sys_user ;
 CREATE TABLE sys_user (
 	id_user CHARACTER VARYING(35) PRIMARY KEY,
@@ -75,8 +74,6 @@ CREATE TABLE bck_acquisition_request (
 	req_remark TEXT NULL
 );
 
-
-
 DROP TABLE IF EXISTS bck_documents_upload CASCADE;
 CREATE TABLE bck_documents_upload (
 	id_document CHARACTER VARYING(50) PRIMARY KEY,
@@ -88,4 +85,79 @@ CREATE TABLE bck_documents_upload (
 	origin_file_size CHARACTER VARYING(35) NULL,
 	origin_extension CHARACTER VARYING(35) NULL
 );
+
+DROP TABLE IF EXISTS bck_cbc_enquiry_master ;
+CREATE TABLE bck_cbc_enquiry_master (
+	id_cbc_enquiry CHARACTER VARYING(35) PRIMARY KEY,
+	id_enq_type CHARACTER VARYING(35) NOT NULL,
+	id_enq_product CHARACTER VARYING(35) NOT NULL,
+	id_enq_act_type CHARACTER VARYING(35) NOT NULL,
+	enq_no CHARACTER VARYING(15) NULL,
+	enq_reference CHARACTER VARYING(35) NULL,
+	no_of_application INT NOT NULL,
+	enq_amount NUMERIC(25, 2) NOT NULL,
+	id_currency CHARACTER VARYING(3) NOT NULL,
+	id_acquisition_request CHARACTER VARYING(35) NULL,
+	enq_datetime TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	id_enq_status CHARACTER VARYING(35) NULL
+);
+
+DROP TABLE IF EXISTS bck_cbc_enquiry_consumers ;
+CREATE TABLE bck_cbc_enquiry_consumers (
+	id SERIAL  PRIMARY KEY,
+	id_cbc_enquiry CHARACTER VARYING(35) NOT NULL,
+	id_acquisition CHARACTER VARYING(35) NULL,
+	cons_id_applciation_type CHARACTER VARYING(35) NOT NULL,
+	cons_id_legal_type CHARACTER VARYING(35) NOT NULL,
+	cons_legal_no CHARACTER VARYING(35) NOT NULL,
+	cons_legal_date_expire DATE NOT NULL,
+	cons_id_gender CHARACTER VARYING(35) NOT NULL,
+	cons_id_marital_status CHARACTER VARYING(35) NOT NULL,
+	cons_id_nationlaity CHARACTER VARYING(3) NOT NULL,
+	cons_birth_date DATE NOT NULL,
+	cons_birth_id_country CHARACTER VARYING(3) NOT NULL,
+	cons_birth_id_province CHARACTER VARYING(2) NOT NULL,
+	cons_birth_id_district CHARACTER VARYING(4) NOT NULL,
+	cons_birth_id_commune CHARACTER VARYING(6) NOT NULL,
+	cons_family_name CHARACTER VARYING(150) NOT NULL,
+	cons_giving_name CHARACTER VARYING(150) NOT NULL,
+	cons_family_name_kh CHARACTER VARYING(150) NOT NULL,
+	cons_giving_name_kh CHARACTER VARYING(150) NOT NULL,
+	cons_email CHARACTER VARYING(100) NOT NULL,
+	cons_phone CHARACTER VARYING(25) NOT NULL,
+	adr_id_type CHARACTER VARYING(35) NOT NULL,
+	adr_id_country CHARACTER VARYING(3) NOT NULL,
+	adr_id_province CHARACTER VARYING(2) NOT NULL,
+	adr_id_district CHARACTER VARYING(4) NOT NULL,
+	adr_id_commune CHARACTER VARYING(6) NOT NULL,
+	adr_id_village CHARACTER VARYING(8) NOT NULL,
+	adr_village_other CHARACTER VARYING(150) NOT NULL,
+	adr_village_other_kh CHARACTER VARYING(150) NOT NULL,
+	adr_address_line CHARACTER VARYING(150) NOT NULL,
+	adr_address_line_kh CHARACTER VARYING(150) NOT NULL,
+	adr_postal_code CHARACTER VARYING(15) NOT NULL,
+	adr_city CHARACTER VARYING(150) NOT NULL,
+	adr_city_kh CHARACTER VARYING(150) NOT NULL,
+	occ_id_employment_type CHARACTER VARYING(35) NOT NULL,
+	occ_self_employed CHARACTER VARYING(35) NOT NULL,
+	occ_length_of_service INT NOT NULL,
+	occ_occupation CHARACTER VARYING(150) NOT NULL,
+	occ_total_monthly_income NUMERIC(25, 2) NOT NULL,
+	occ_id_currency CHARACTER VARYING(3) NOT NULL,
+	occ_employer_name CHARACTER VARYING(150) NOT NULL,
+	occ_id_employer_address_type CHARACTER VARYING(35) NOT NULL,
+	occ_id_country CHARACTER VARYING(3) NOT NULL,
+	occ_id_province CHARACTER VARYING(3) NOT NULL,
+	occ_id_district CHARACTER VARYING(4) NOT NULL,
+	occ_id_commune CHARACTER VARYING(6) NOT NULL,
+	occ_id_village CHARACTER VARYING(8) NOT NULL,
+	occ_village_other CHARACTER VARYING(150) NOT NULL,
+	occ_village_other_kh CHARACTER VARYING(150) NOT NULL,
+	occ_address_line CHARACTER VARYING(150) NOT NULL,
+	occ_address_line_kh CHARACTER VARYING(150) NOT NULL,
+	occ_postal_code CHARACTER VARYING(15) NOT NULL,
+	occ_city CHARACTER VARYING(150) NOT NULL,
+	occ_city_kh CHARACTER VARYING(150) NOT NULL
+);
+
 

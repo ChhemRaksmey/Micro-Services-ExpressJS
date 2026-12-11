@@ -19,9 +19,10 @@
     "sys-branch": 9002,
     "sys-currency": 9003,
 
-    "bck-acquisition": 2001,
-    "bck-acquisition-request": 2002,
-    "bck-documents-upload": 2003
+    "bck-acquisition": 8001,
+    "bck-acquisition-request": 8002,
+    "bck-documents-upload": 8003,
+    "bck-cbc-enquiry": 8004
 
   },
   "hosts": {

@@ -1,7 +1,4 @@
-const {
-  buildInsert,
-  buildUpdate
-} = require("../query-builder");
+const { buildInsert, buildUpdate} = require("../query-builder");
 
 const COLUMNS = [
   "id_document",
@@ -69,12 +66,7 @@ class BckDocumentsUploadRepository {
 
       const createdRecords = [];
       for (const record of records) {
-        const query = buildInsert(
-          "bck_documents_upload",
-          record,
-          "*",
-          COLUMNS
-        );
+        const query = buildInsert("bck_documents_upload", record, "*", COLUMNS );
         const result = await client.query(query.text, query.values);
         createdRecords.push(new BckDocumentsUploadEntity(result.rows[0]));
       }

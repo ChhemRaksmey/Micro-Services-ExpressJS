@@ -1,7 +1,4 @@
-const {
-  buildInsert,
-  buildUpdate
-} = require("../query-builder");
+const { buildInsert, buildUpdate} = require("../query-builder");
 
 const COLUMNS = [
   "id_acquisition_request",
