@@ -9,22 +9,22 @@ class ServiceValidator {
     const result = await Validator.validate(
       req.body.body,
       {
-        id_acquisition: "required|text|no_special_characters|unique:bck_acquisition,id_acquisition"
+        // id_acquisition: "required|text|no_special_characters|unique:bck_acquisition,id_acquisition"
       },
       {
-        id_acquisition: [
-          "id_acquisition is mandatory",
-          "id_acquisition must be text",
-          "id_acquisition contains unsupported special characters",
-          "id_acquisition already exists"
-        ]
+        // id_acquisition: [
+        //   "id_acquisition is mandatory",
+        //   "id_acquisition must be text",
+        //   "id_acquisition contains unsupported special characters",
+        //   "id_acquisition already exists"
+        // ]
       },
       {
-        unique: ({ value, excludeValue }) =>
-          this.BckAcquisitionRepository.exists(
-            value,
-            excludeValue
-          )
+        // unique: ({ value, excludeValue }) =>
+        //   this.BckAcquisitionRepository.exists(
+        //     value,
+        //     excludeValue
+        //   )
       }
     );
 

@@ -23,3 +23,25 @@ EXECUTE FUNCTION fn_tg_bck_acquisition_request_bi();
 
 
 
+
+DROP FUNCTION IF EXISTS fn_tg_bck_acquisition_bi CASCADE;
+CREATE OR REPLACE FUNCTION fn_tg_bck_acquisition_bi()
+RETURNS TRIGGER AS $$
+BEGIN
+
+    IF NEW.id_acquisition IS NULL OR NEW.id_acquisition = '' THEN
+        NEW.id_acquisition := fn_generate_id('CAQ', TRUE, FALSE, 6);
+    END IF;
+    
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+
+DROP TRIGGER IF EXISTS tg_bck_acquisition_bi ON bck_acquisition CASCADE;
+CREATE TRIGGER tg_bck_acquisition_bi
+BEFORE INSERT ON bck_acquisition
+FOR EACH ROW
+EXECUTE FUNCTION fn_tg_bck_acquisition_bi();
+
+
