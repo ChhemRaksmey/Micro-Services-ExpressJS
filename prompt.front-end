@@ -1,0 +1,546 @@
+I’ll inspect the backend’s routes, authentication, and session behavior so the frontend prompt matches this project exactly.
+
+Find files matching `**/{package.json,README.md,.env.example,*.routes.js,*.route.js,*auth*.js,*ses...`
+
+Find files matching `**/*.{js,ts,json}`
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\README.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\auth\\src\\app.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\gateway\\src\\app.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\packages\\common\\src\\middleware\\authentication.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\packages\\database\\src\\models\\user-session.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\packages\\database\\src\\models\\auth-user.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\sys-user\\src\\routes.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\sys-user\\src\\ServiceController.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\packages\\config\\config.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\package.json"
+}
+
+The project uses a custom bearer-token session flow and a gateway, so I’m checking the exact service routes and payload shapes before drafting the prompt.
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\auth\\service.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\sys-user\\service.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\sys-user\\src\\ServiceValidator.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\packages\\database\\src\\models\\sys_user.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\sys-branch\\src\\routes.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\sys-currency\\src\\routes.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\bck-acquisition-request\\src\\routes.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\bck-acquisition\\src\\routes.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\bck-cbc-enquiry\\src\\routes.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\MSI\\Desktop\\Micro-Services-ExpressJS\\apps\\services\\v1.0.1\\bck-documents-upload\\src\\routes.js"
+}
+
+Use this prompt with your AI coding assistant:
+
+```text
+Create a complete ReactJS frontend for the existing Express microservices project.
+
+## Project context
+
+- Backend runs through the API gateway at:
+  - Development: http://127.0.0.1:3000
+  - API prefix: /v1.0.1
+- Authentication uses a custom server-side session:
+  - Login creates a bearer access token.
+  - Tokens expire according to sessionTtlMinutes in the backend configuration.
+  - Logging in again invalidates the previous session for the same user.
+  - Only the newest session is valid.
+  - There is no refresh-token endpoint.
+- The frontend must connect to the existing backend without changing its API contract.
+
+## Technology requirements
+
+Use:
+
+- React
+- TypeScript
+- Vite
+- React Router
+- TanStack Query for server state
+- React Hook Form with Zod validation
+- Axios
+- A modern responsive UI library or CSS system
+- Vitest and React Testing Library for important flows
+
+Create the frontend in a `frontend/` directory at the repository root.
+
+## Application structure
+
+Create:
+
+- Public routes:
+  - `/login`
+  - `/register`
+- Protected routes:
+  - `/dashboard`
+  - `/profile`
+  - `/users`
+  - `/users/new`
+  - `/users/:id/edit`
+  - `/settings`
+- A 404 page
+- A global loading screen
+- A global error boundary
+- A reusable application layout with:
+  - Sidebar/navigation
+  - Header
+  - Current-user information
+  - Logout button
+  - Responsive mobile navigation
+
+## API configuration
+
+Create a centralized API client using:
+
+- Base URL: `VITE_API_BASE_URL`
+- Default value: `http://127.0.0.1:3000`
+- JSON request and response handling
+- Automatic `Authorization: Bearer <accessToken>` header for protected requests
+- Centralized API error normalization
+- Automatic logout and redirect to `/login` when the backend returns HTTP 401
+- No logging of passwords or access tokens
+
+Create environment files:
+
+- `.env.example`
+- `.env.development`
+
+Do not commit real credentials or tokens.
+
+## Authentication flows
+
+### Register flow
+
+Endpoint:
+
+POST /v1.0.1/auth/users
+
+Request:
+
+{
+  "signonName": "ada",
+  "fullName": "Ada Lovelace",
+  "password": "secret123"
+}
+
+Requirements:
+
+- Validate:
+  - Signon name is required, trimmed, and at most 50 characters.
+  - Full name is required, trimmed, and at most 50 characters.
+  - Password has at least 8 characters.
+  - Confirm password matches password.
+- Show field-level errors.
+- Disable the submit button while submitting.
+- Show loading feedback.
+- On success:
+  - Show a success message.
+  - Redirect to `/login`.
+  - Pre-fill the signon name when possible.
+- Handle:
+  - HTTP 400 validation errors
+  - HTTP 409 duplicate signon name
+  - Network errors
+  - Backend unavailable errors
+
+### Login flow
+
+Endpoint:
+
+POST /v1.0.1/auth/login
+
+The backend expects the custom header:
+
+authentication: signonName|password
+
+Do not send credentials in the JSON request body.
+
+Response:
+
+{
+  "accessToken": "token",
+  "tokenType": "Bearer",
+  "expiresAt": "2026-12-11T11:00:00.000Z",
+  "user": {
+    "idUser": "user-id",
+    "signonName": "ada",
+    "fullName": "Ada Lovelace"
+  }
+}
+
+Requirements:
+
+- Provide signon name and password fields.
+- Validate both fields before submission.
+- Mask the password.
+- Include a show/hide password control.
+- Disable submission during the request.
+- Store the access token and user information securely.
+- Store `expiresAt`.
+- Redirect authenticated users to `/dashboard`.
+- Display clear invalid-credentials feedback.
+- Never display or log the access token.
+- Do not create a fake refresh-token flow because the backend does not provide one.
+
+### Session restoration flow
+
+On application startup:
+
+1. Read the stored session.
+2. Check whether `expiresAt` has passed.
+3. If expired:
+   - Clear the local session.
+   - Redirect to `/login`.
+4. If still valid:
+   - Call:
+     GET /v1.0.1/auth/session
+   - Send:
+     Authorization: Bearer <accessToken>
+5. If the request succeeds:
+   - Restore the current user.
+   - Continue to the requested protected page.
+6. If it returns HTTP 401:
+   - Clear the session.
+   - Redirect to `/login`.
+7. If the backend is unavailable:
+   - Show a retryable connection error instead of silently logging the user out.
+
+### Session expiry flow
+
+- Display a warning shortly before the token expires.
+- When the token expires:
+  - Clear the session.
+  - Stop pending authenticated requests.
+  - Redirect to `/login`.
+  - Show a message explaining that the session expired.
+- Do not attempt to refresh the token automatically.
+- Handle a session replaced by a newer login:
+  - The old token receives HTTP 401.
+  - Clear the old frontend session.
+  - Redirect to `/login`.
+  - Explain that the account signed in from another session.
+
+### Logout flow
+
+Endpoint:
+
+POST /v1.0.1/auth/logout
+
+Send:
+
+Authorization: Bearer <accessToken>
+
+Requirements:
+
+- Call the backend logout endpoint.
+- Clear local session state even if the request fails.
+- Redirect to `/login`.
+- Prevent stale requests from updating the UI after logout.
+- Confirm logout before performing it if the user has unsaved changes.
+
+### Protected-route flow
+
+- Redirect unauthenticated users to `/login`.
+- Preserve the originally requested URL.
+- After login, return the user to that URL.
+- Prevent authenticated users from visiting `/login` or `/register`.
+- Show a full-page loading state while checking the session.
+- Protect every API request with the bearer token.
+
+## Session storage
+
+Use `sessionStorage` for the access token and session metadata.
+
+Reasons:
+
+- It survives page refreshes.
+- It does not persist after the browser tab closes.
+- It reduces the risk of permanent token persistence.
+
+Do not expose the token in URLs, query parameters, browser history, or logs.
+
+## User-management flows
+
+The backend user service is available at:
+
+/v1.0.1/sys-user
+
+Every endpoint requires:
+
+Authorization: Bearer <accessToken>
+
+### List users
+
+GET /v1.0.1/sys-user
+
+Requirements:
+
+- Show users in a searchable, sortable table.
+- Display:
+  - idUser
+  - signonName
+  - fullName
+- Never display `userPassword`.
+- Include loading, empty, error, and retry states.
+- Provide pagination if the API later supports it.
+- Add a Create User action.
+
+### Create user
+
+POST /v1.0.1/sys-user
+
+The backend expects the request body in this shape:
+
+{
+  "body": {
+    "idUser": "optional-generated-id",
+    "signonName": "ada",
+    "fullName": "Ada Lovelace",
+    "userPassword": "secret123"
+  }
+}
+
+Requirements:
+
+- Use the backend’s exact nested `body` structure.
+- Generate or allow the ID only if the backend contract requires it.
+- Validate signon name, full name, and password.
+- On success, invalidate the users query and navigate to the users table.
+- Handle duplicate signon names with HTTP 409.
+- Never return the password in UI state or logs.
+
+### View user
+
+GET /v1.0.1/sys-user/:id
+
+Requirements:
+
+- Show user details.
+- Show loading and not-found states.
+- Do not expose password information.
+- Provide edit navigation.
+
+### Edit user
+
+PUT /v1.0.1/sys-user/:id
+
+Request shape:
+
+{
+  "body": {
+    "fullName": "Ada Byron",
+    "userPassword": "new-password"
+  }
+}
+
+Requirements:
+
+- Pre-populate editable fields.
+- Keep password blank unless the user enters a new password.
+- Only submit password if it has changed.
+- Validate password length if entered.
+- On success, invalidate relevant queries and return to the user details page.
+- Handle HTTP 404 and HTTP 409.
+
+The current backend does not expose a DELETE route for users. Do not add a delete button unless the backend is updated first.
+
+## Dashboard
+
+Create a dashboard containing:
+
+- Current user identity
+- Session expiry time
+- Session status
+- Quick links to:
+  - User management
+  - Profile
+  - Settings
+- A notice explaining that the session expires automatically
+- A clear logout action
+
+Do not add fake analytics or statistics.
+
+## Profile page
+
+Display:
+
+- idUser
+- signonName
+- fullName
+- Session expiration
+
+Do not allow password editing on the profile page unless a backend endpoint is added.
+
+## Error handling
+
+Implement consistent handling for:
+
+- HTTP 400: validation errors
+- HTTP 401: session invalid or expired
+- HTTP 404: resource not found
+- HTTP 409: duplicate values
+- HTTP 502: downstream service unavailable
+- Network failures
+- Unexpected server errors
+
+Use:
+
+- Inline field errors where possible
+- Toast notifications for actions
+- Full-page errors for route-level failures
+- Retry controls for transient failures
+- A generic message for unknown server errors
+- No raw backend stack traces in the UI
+
+## Accessibility and UX
+
+- Use semantic HTML.
+- Ensure keyboard navigation.
+- Use visible focus states.
+- Associate labels with inputs.
+- Use `aria-live` for status messages.
+- Provide accessible loading indicators.
+- Maintain adequate color contrast.
+- Support mobile, tablet, and desktop layouts.
+- Use clear disabled, loading, success, error, and empty states.
+- Prevent duplicate form submissions.
+- Do not reset user input unnecessarily after validation errors.
+
+## Testing requirements
+
+Add tests for:
+
+- Login success
+- Login invalid credentials
+- Registration validation
+- Registration duplicate signon name
+- Session restoration
+- Expired session handling
+- Replaced-session HTTP 401 handling
+- Protected-route redirect
+- Return to the originally requested URL after login
+- Logout
+- User list loading and error states
+- User creation
+- User editing
+- API authorization header
+- No credentials or tokens in logs
+
+## Project quality requirements
+
+- Use reusable components and hooks.
+- Separate:
+  - API clients
+  - Auth state
+  - Route guards
+  - Validation schemas
+  - UI components
+  - Feature pages
+- Keep API types aligned with the real backend response shapes.
+- Use strict TypeScript.
+- Avoid `any`.
+- Add useful README instructions for:
+  - Installation
+  - Environment configuration
+  - Running the frontend
+  - Running the backend and frontend together
+  - Authentication flow
+  - Session behavior
+  - Testing
+- Run:
+  - npm run lint
+  - npm run typecheck
+  - npm test
+  - npm run build
+- Fix all failures before completing.
+
+## Deliverables
+
+Deliver:
+
+1. A complete runnable React frontend.
+2. A clean project structure.
+3. Environment examples.
+4. Reusable auth and API infrastructure.
+5. Responsive pages and components.
+6. Tests for critical authentication and session flows.
+7. Updated root README documentation explaining how to run the frontend.
+
+Do not implement backend changes unless they are strictly required for the frontend to work.
+```
