@@ -45,6 +45,17 @@ const repositories = loadRepositories();
 async function connectDatabase() {
   await pool.query("SELECT 1");
   await pool.query(`
+    CREATE TABLE IF NOT EXISTS bck_documents_upload (
+      id_document UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      original_name CHARACTER VARYING(255) NOT NULL,
+      stored_name CHARACTER VARYING(255) NOT NULL UNIQUE,
+      mime_type CHARACTER VARYING(100) NOT NULL,
+      file_size BIGINT NOT NULL,
+      url TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  await pool.query(`
     CREATE TABLE IF NOT EXISTS user_session (
       id_session UUID PRIMARY KEY DEFAULT gen_random_uuid(),
       id_user CHARACTER VARYING(35) NOT NULL

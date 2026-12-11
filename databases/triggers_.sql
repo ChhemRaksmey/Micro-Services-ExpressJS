@@ -1,0 +1,25 @@
+
+
+DROP FUNCTION IF EXISTS fn_tg_bck_acquisition_request_bi CASCADE;
+CREATE OR REPLACE FUNCTION fn_tg_bck_acquisition_request_bi()
+RETURNS TRIGGER AS $$
+BEGIN
+
+    IF NEW.id_acquisition_request IS NULL OR NEW.id_acquisition_request = '' THEN
+        NEW.id_acquisition_request := fn_generate_id('LDR', TRUE, FALSE, 6);
+    END IF;
+    
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+
+DROP TRIGGER IF EXISTS tg_bck_acquisition_request_bi ON bck_acquisition_request CASCADE;
+CREATE TRIGGER tg_bck_acquisition_request_bi
+BEFORE INSERT ON bck_acquisition_request
+FOR EACH ROW
+EXECUTE FUNCTION fn_tg_bck_acquisition_request_bi();
+
+
+
+
