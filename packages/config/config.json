@@ -1,0 +1,43 @@
+{
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "db_express_js",
+    "username": "postgres",
+    "password": "123456789",
+    "ssl": false
+  },
+  "sessionTtlMinutes": 15,
+  "ports": {
+    
+    "gateway": 3000,
+    "file": 3001,
+
+    "auth": 9999,
+    
+    "sys-user": 9001,
+    "sys-branch": 9002,
+    "sys-currency": 9003,
+
+    "bck-acquisition": 8001,
+    "bck-acquisition-request": 8002,
+    "bck-documents-upload": 8003,
+    "bck-cbc-enquiry": 8004
+
+  },
+  "hosts": {
+    "auth": "127.0.0.1",
+    "sys-user": "127.0.0.1",
+    "sys-branch": "127.0.0.1",
+    "sys-currency": "127.0.0.1",
+    "bck-acquisition": "127.0.0.1",
+    "bck-acquisition-request": "127.0.0.1",
+    "bck-documents-upload": "127.0.0.1",
+    "file": "127.0.0.1"
+  },
+  "remoteServices": {},
+  "files": {
+    "storageDir": "uploads",
+    "maxSizeMB": 5
+  }
+}

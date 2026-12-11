@@ -43,23 +43,48 @@ function loadRepositories() {
 const repositories = loadRepositories();
 
 async function connectDatabase() {
-  await pool.query("SELECT 1");
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS user_session (
-      id_session UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-      id_user CHARACTER VARYING(35) NOT NULL
-        REFERENCES sys_user(id_user) ON DELETE CASCADE,
-      token_hash CHARACTER(64) NOT NULL UNIQUE,
-      is_active BOOLEAN NOT NULL DEFAULT TRUE,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      expires_at TIMESTAMPTZ NOT NULL
-    )
-  `);
-  await pool.query(`
-    CREATE UNIQUE INDEX IF NOT EXISTS user_session_one_active_per_user
-    ON user_session(id_user)
-    WHERE is_active = TRUE
-  `);
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+    await client.query(
+      "SELECT pg_advisory_xact_lock(714327458671942103)"
+    );
+    await client.query("SELECT 1");
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS bck_documents_upload (
+        id_document UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        original_name CHARACTER VARYING(255) NOT NULL,
+        stored_name CHARACTER VARYING(255) NOT NULL UNIQUE,
+        mime_type CHARACTER VARYING(100) NOT NULL,
+        file_size BIGINT NOT NULL,
+        url TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS user_session (
+        id_session UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        id_user CHARACTER VARYING(35) NOT NULL
+          REFERENCES sys_user(id_user) ON DELETE CASCADE,
+        token_hash CHARACTER(64) NOT NULL UNIQUE,
+        is_active BOOLEAN NOT NULL DEFAULT TRUE,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        expires_at TIMESTAMPTZ NOT NULL
+      )
+    `);
+    await client.query(`
+      CREATE UNIQUE INDEX IF NOT EXISTS user_session_one_active_per_user
+      ON user_session(id_user)
+      WHERE is_active = TRUE
+    `);
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
 }
 
 async function disconnectDatabase() {

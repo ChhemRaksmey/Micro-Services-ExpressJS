@@ -7,7 +7,7 @@ const {
   UserSession,
   SysBranch
 } = require("@app/database");
-const createUserApp = require("./app");
+const serviceCreate = require("./app");
 const service = loadServiceConfig(
   path.join(__dirname, "../service.json"),
   undefined,
@@ -16,11 +16,7 @@ const service = loadServiceConfig(
 
 async function start() {
   await connectDatabase();
-  const server = startServer(
-    createUserApp(SysBranch, UserSession),
-    service.port,
-    "v1.0.1/sys-branch"
-  );
+  const server = startServer(serviceCreate(SysBranch, UserSession), service.port, "v1.0.1/sys-branch");
 
   const shutdown = async () => {
     server.close(async () => {

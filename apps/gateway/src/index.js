@@ -8,7 +8,9 @@ const { createGatewayApp } = require("./app");
 
 const services = discoverServices(
   path.resolve(__dirname, "../../services"),
-  config.ports
+  config.ports,
+  config.hosts,
+  config.remoteServices
 );
 const app = createGatewayApp({ services });
 
