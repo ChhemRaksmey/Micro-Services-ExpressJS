@@ -25,6 +25,7 @@ BEGIN
     IF p_is_random THEN
         v_final_id := v_final_id || substr(md5(random()::text), 1, p_seq_length);
     ELSE
+		EXECUTE 'CREATE SEQUENCE IF NOT EXISTS custom_id_seq';
         v_final_id := v_final_id || lpad(nextval('custom_id_seq')::text, p_seq_length, '0');
     END IF;
 
