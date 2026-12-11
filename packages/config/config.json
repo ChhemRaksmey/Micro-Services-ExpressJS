@@ -1,0 +1,25 @@
+{
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "db_express_js",
+    "username": "postgres",
+    "password": "123456789",
+    "ssl": false
+  },
+  "sessionTtlMinutes": 5,
+  "ports": {
+    "gateway": 3000,
+    "auth": 3001,
+    "sys-user": 3002,
+    "sys-branch": 3003,
+    "bck-acquisition": 3004,
+    "bck-acquisition-request": 3005,
+    "bck-documents-upload": 3006,
+    "file": 3007
+  },
+  "files": {
+    "storageDir": "uploads",
+    "maxSizeMB": 5
+  }
+}
