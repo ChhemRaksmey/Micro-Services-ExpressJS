@@ -1,0 +1,5 @@
+{
+  "name": "@app/v1.0.1-auth",
+  "basePath": "/auth",
+  "portKey": "auth"
+}

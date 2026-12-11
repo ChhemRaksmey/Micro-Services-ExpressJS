@@ -1,0 +1,16 @@
+{
+  "name": "@app/v1.0.1-files-upload",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@app/common": "1.0.0",
+    "@app/config": "1.0.0",
+    "express": "^5.1.0"
+  }
+}

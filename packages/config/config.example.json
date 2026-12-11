@@ -1,0 +1,22 @@
+{
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "db_express_js",
+    "username": "postgres",
+    "password": "replace-with-password",
+    "ssl": false
+  },
+  "sessionTtlMinutes": 5,
+  "ports": {
+    "gateway": 3000,
+    "auth": 3001,
+    "sys-user": 3002,
+    "sys-branch": 3003,
+    "file": 3004
+  },
+  "files": {
+    "storageDir": "uploads",
+    "maxSizeMB": 5
+  }
+}
