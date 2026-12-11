@@ -3,17 +3,13 @@ const {
   errorHandler,
   notFoundHandler
 } = require("@app/common");
-const UserController = require("./controllers/user-controller");
-const UserRoutes = require("./routes/user-routes");
+const ServiceController = require("./ServiceController");
+const ServiceRoutes = require("./routes");
 
-function createUserApp(userRepository, sessionRepository) {
+function serviceCreate(SysUserRepository, sessionRepository) {
   const app = createApp();
-  const controller = new UserController(userRepository);
-  const routes = new UserRoutes(controller, sessionRepository);
-
-  app.get("/health", (_req, res) => {
-    res.json({ status: "ok", service: "user" });
-  });
+  const controller = new ServiceController(SysUserRepository);
+  const routes = new ServiceRoutes(controller, sessionRepository);
 
   app.use("/sys-user", routes.router);
   app.use(notFoundHandler);
@@ -22,4 +18,4 @@ function createUserApp(userRepository, sessionRepository) {
   return app;
 }
 
-module.exports = createUserApp;
+module.exports = serviceCreate;

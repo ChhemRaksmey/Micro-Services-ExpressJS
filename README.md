@@ -65,12 +65,40 @@ The repository includes a shared `packages/config/config.json` for database, ser
     "user": 3002,
     "file": 3003
   },
+  "remoteServices": {},
   "files": {
     "storageDir": "uploads",
     "maxSizeMB": 5
   }
 }
 ```
+
+### Run a service on another server
+
+Add a `remoteServices` entry keyed by the service's `portKey`:
+
+```json
+{
+  "remoteServices": {
+    "sys-user": {
+      "name": "@app/v1.0.1-sys-user",
+      "route": "/v1.0.1/sys-user",
+      "host": "10.0.0.25",
+      "port": 9001
+    }
+  }
+}
+```
+
+When this entry exists:
+
+- `npm run start` does not start `sys-user` from `apps/services`.
+- The gateway proxies `/v1.0.1/sys-user` to `http://10.0.0.25:9001`.
+- The remote server must run that service and expose the same port.
+- The local `apps/services` folder may remain in the repository, but it is ignored by the startup script for that service.
+- Use `remoteServices: {}` to run every service locally.
+
+The route is stripped at its parent prefix before forwarding. For example, `/v1.0.1/sys-user` forwards `/sys-user` to the remote service. A direct route such as `/auth` is forwarded without stripping.
 
 `packages/config/config.json` is ignored by Git. `.env` is only used for runtime flags such as `NODE_ENV` and `LOG_LEVEL`.
 
@@ -339,6 +367,45 @@ Invoke-RestMethod -Method Get -Uri http://127.0.0.1:3003/health
 ```
 
 Unknown routes return HTTP `404`. If a downstream service is unavailable, the gateway returns HTTP `502`.
+
+## Call an external API
+
+Services can use the shared `getJson` utility from `@app/common`:
+
+```js
+const { getJson, HttpRequestError } = require("@app/common");
+
+async function loadUsers() {
+  try {
+    return await getJson("https://api.example.com/users", {
+      headers: {
+        authorization: "Bearer YOUR_TOKEN",
+        accept: "application/json"
+      },
+      timeoutMs: 10_000
+    });
+  } catch (error) {
+    if (error instanceof HttpRequestError) {
+      console.error({
+        message: error.message,
+        status: error.status,
+        url: error.url,
+        responseBody: error.responseBody
+      });
+    }
+
+    throw error;
+  }
+}
+```
+
+`getJson` sends a GET request and parses a JSON response. It accepts:
+
+- `headers`: request headers.
+- `timeoutMs`: request timeout in milliseconds. The default is `10_000`.
+- `signal`: an optional `AbortSignal`.
+
+It throws `HttpRequestError` when the API returns a non-2xx response, returns invalid JSON, or times out. The error includes `status`, `url`, and `responseBody` when available.
 
 ## Run one service
 

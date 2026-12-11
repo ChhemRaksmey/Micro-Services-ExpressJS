@@ -7,7 +7,7 @@ class ServiceRoutes {
     this.router = express.Router();
     this.authenticate = createAuthenticationMiddleware(sessionRepository);
     this.controller = controller;
-    this.validator = new ServiceValidator(controller.sysBranchRepository);
+    this.validator = new ServiceValidator(controller.SysBranchRepository);
 
     this.registerRoutes(controller);
   }

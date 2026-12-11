@@ -16,7 +16,7 @@ function createUploadMiddleware({
     destination: storageDir,
     filename(_req, file, callback) {
       const extension = path.extname(file.originalname).toLowerCase();
-      callback(null, `${crypto.randomUUID()}${extension}`);
+      callback(null, `${crypto.randomUUID()}`);
     }
   });
 

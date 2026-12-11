@@ -1,14 +1,14 @@
 class ServiceController {
 
-  constructor(sysBranchRepository) {
-    this.sysBranchRepository = sysBranchRepository;
+  constructor(SysBranchRepository) {
+    this.SysBranchRepository = SysBranchRepository;
   }
 
   async findRecordById(id) {
-    const record = await this.sysBranchRepository.findByPk(id);
+    const record = await this.SysBranchRepository.findByPk(id);
 
     if (!record) {
-      const error = new Error("Branch not found");
+      const error = new Error("record not found");
       error.status = 404;
       throw error;
     }
@@ -18,7 +18,7 @@ class ServiceController {
 
   findAll = async (_req, res, next) => {
     try {
-      const records = await this.sysBranchRepository.findAll();
+      const records = await this.SysBranchRepository.findAll();
       return res.json(records);
     } catch (error) {
       return next(error);
@@ -36,10 +36,7 @@ class ServiceController {
 
   create = async (req, res, next) => {
     try {
-      const record = await this.sysBranchRepository.create({
-        shortName: req.body.shortName,
-        fullName: req.body.fullName
-      });
+      const record = await this.SysBranchRepository.create({ ...req.body.body });
       return res.status(201).json(record);
     } catch (error) {
       error.status = error.code === "23505" ? 409 : error.status;
@@ -50,10 +47,7 @@ class ServiceController {
   update = async (req, res, next) => {
     try {
       await this.findRecordById(req.params.id);
-      const record = await this.sysBranchRepository.update(req.params.id, {
-        shortName: req.body.shortName,
-        fullName: req.body.fullName
-      });
+      const record = await this.SysBranchRepository.update(req.params.id, { ...req.body.body});
       return res.json(record);
     } catch (error) {
       error.status = error.code === "23505" ? 409 : error.status;

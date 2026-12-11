@@ -1,0 +1,859 @@
+{
+  "RESPONSE": {
+    "SERVICE": "CBAJSNENQ",
+    "ACTION": "A_SC",
+    "STATUS": "OK",
+    "HEADER": {
+      "MEMBER_ID": "033",
+      "USER_ID": "CKB_XML",
+      "TOT_ITEMS": "1",
+      "ERR_ITEMS": "0"
+    },
+    "MESSAGE": {
+      "ITEM": {
+        "ENQUIRY_REFERENCE": "033-2024-11-28-0007",
+        "RSP_REPORT": {
+          "ENQUIRY_TYPE": "NA",
+          "REPORT_DATE": "28/11/2024",
+          "ENQUIRY_NO": "664929418",
+          "PRODUCT_TYPE": "MTL",
+          "NO_OF_APPLICANTS": "1",
+          "ACCOUNT_TYPE": "S",
+          "ENQUIRY_REFERENCE": "033-2024-11-28-0007",
+          "AMOUNT": "850.00",
+          "CURRENCY": "USD",
+          "CONSUMER": [
+            {
+              "CAPL": "P",
+              "CID": {
+                "CID1": "N",
+                "CID2": "011074690",
+                "CID3": "29/10/2025"
+              },
+              "PROVIDED": {
+                "PCNAM": {
+                  "PCNMFA": "ហ៊ឹម",
+                  "PCNM1A": "ចាន់សេងភួងផល្លា",
+                  "PCNMFE": "HIM",
+                  "PCNM1E": "CHANSENGPHOUNGPHALLA"
+                },
+                "PCDOB": "17/11/1987",
+                "PCPLB": {
+                  "PCPLBC": "KHM",
+                  "PCPLBP": "12",
+                  "PCPLBD": "1208",
+                  "PCPLBCM": "120801"
+                },
+                "PCGND": "F",
+                "PCMAR": "W",
+                "PCNAT": "KHM",
+                "PCEML": ""
+              },
+              "AVAILABLE": {
+                "ACID": {
+                  "ACID1": "B",
+                  "ACID2": "4279",
+                  "ACID3": ""
+                },
+                "ACNAM": {
+                  "ACNMFA": "ហ៊ីម",
+                  "ACNM1A": "ចាន់សេងភួងផល្លា",
+                  "ACNMFE": "CHANSENGPHOUNGPHALLA",
+                  "ACNM1E": "HIM",
+                  "ACNM7E": "HIM CHANSENGPHOUNGPHALLA"
+                },
+                "ACDOB": "17/11/1987",
+                "ACPLB": {
+                  "ACPLBC": "KHM",
+                  "ACPLBP": "12",
+                  "ACPLBD": "1207",
+                  "ACPLBCM": "120706"
+                },
+                "ACGND": "F",
+                "ACMAR": "M",
+                "ACNAT": "KHM",
+                "ACEML": "PHALLASCH097@GMAIL.COM"
+              },
+              "ADDITIONAL_IDS": [
+                {
+                  "AID_CID1": "B",
+                  "AID_CID2": "4279",
+                  "AID_CID3": "",
+                  "AID_LOADDT": "03/10/2022"
+                },
+                {
+                  "AID_CID1": "B",
+                  "AID_CID2": "4179",
+                  "AID_CID3": "",
+                  "AID_LOADDT": "21/09/2022"
+                }
+              ],
+              "ADDITIONAL_NAMES": [
+                {
+                  "ANM_CNMFE": "CHANSENGPHOUNGPHALLA",
+                  "ANM_CNM1E": "HIM",
+                  "ANM_CNM2E": "",
+                  "ANM_CNM3E": "",
+                  "ANM_CNM7E": "",
+                  "ANM_LOAD_DT": "02/08/2024"
+                },
+                {
+                  "ANM_CNMFA": "ហុឹម",
+                  "ANM_CNM1A": "ចាន់សេងភួងផល្លា",
+                  "ANM_CNM2A": "",
+                  "ANM_CNM3A": "",
+                  "ANM_CNM7A": "",
+                  "ANM_CNMFE": "",
+                  "ANM_CNM1E": "",
+                  "ANM_CNM2E": "",
+                  "ANM_CNM3E": "",
+                  "ANM_CNM7E": "",
+                  "ANM_LOAD_DT": "21/09/2022"
+                },
+                {
+                  "ANM_CNMFE": "",
+                  "ANM_CNM1E": "",
+                  "ANM_CNM2E": "",
+                  "ANM_CNM3E": "",
+                  "ANM_CNM7E": "HIM CHANSENGPHOUNGPHALLA",
+                  "ANM_LOAD_DT": "03/10/2021"
+                },
+                {
+                  "ANM_CNMFA": "ហ៊ឹម",
+                  "ANM_CNM1A": "ចាន់សេងភួងផល្លា",
+                  "ANM_CNM2A": "",
+                  "ANM_CNM3A": "",
+                  "ANM_CNM7A": "",
+                  "ANM_CNMFE": "HIM",
+                  "ANM_CNM1E": "CHANSENGPHOUNGPHALLA",
+                  "ANM_CNM2E": "",
+                  "ANM_CNM3E": "",
+                  "ANM_CNM7E": "",
+                  "ANM_LOAD_DT": "09/11/2020"
+                }
+              ],
+              "PREV_ENQUIRIES": [
+                {
+                  "PE_DATE": "19/11/2024",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "RV",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "HQJ926",
+                  "PE_PRD": "UCC",
+                  "PE_AMOUNT": "1200.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "31/10/2024",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "RV",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "HQF260_PRO",
+                  "PE_PRD": "UCC",
+                  "PE_AMOUNT": "1000.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "27/09/2024",
+                  "PE_ENQR": "WING BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "100639263_1727424250347",
+                  "PE_PRD": "PEL",
+                  "PE_AMOUNT": "50.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "CHANSENGPHOUNGPHALLA",
+                    "PE_NM1E": "HIM"
+                  }
+                },
+                {
+                  "PE_DATE": "08/08/2024",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "1041326",
+                  "PE_PRD": "PEL",
+                  "PE_AMOUNT": "3000.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "02/08/2024",
+                  "PE_ENQR": "WING BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "100639263_1722583774282",
+                  "PE_PRD": "PEL",
+                  "PE_AMOUNT": "50.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "CHANSENGPHOUNGPHALLA",
+                    "PE_NM1E": "HIM"
+                  }
+                },
+                {
+                  "PE_DATE": "30/07/2024",
+                  "PE_ENQR": "WING BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "20061670",
+                  "PE_PRD": "UCC",
+                  "PE_AMOUNT": "3000.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFA": "ហ៊ឹម",
+                    "PE_NM1A": "ចាន់សេងភួងផល្លា",
+                    "PE_NMFE": "Him",
+                    "PE_NM1E": "Chansengphoungphalla"
+                  }
+                },
+                {
+                  "PE_DATE": "05/07/2024",
+                  "PE_ENQR": "ACTIVE PEOPLE'S MICROFINANCE INSTITUTION PLC.",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "APHO-011074690-1",
+                  "PE_PRD": "CDL",
+                  "PE_AMOUNT": "1459.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFA": "ហ៊ឹម",
+                    "PE_NM1A": "ចាន់សេងភួងផល្លា",
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "23/06/2024",
+                  "PE_ENQR": "WING BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "20061642",
+                  "PE_PRD": "UCC",
+                  "PE_AMOUNT": "3000.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFA": "ហ៊ីម",
+                    "PE_NM1A": "ចាន់សេងភួងផល្លា",
+                    "PE_NMFE": "Him",
+                    "PE_NM1E": "Chansengphoungphalla"
+                  }
+                },
+                {
+                  "PE_DATE": "31/05/2024",
+                  "PE_ENQR": "AMK MICROFINANCE INSTITUTION PLC.",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "2405199541",
+                  "PE_PRD": "PEL",
+                  "PE_AMOUNT": "1000.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFA": "ហ៊ឹម",
+                    "PE_NM1A": "ចាន់សេងភួងផល្លា",
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "29/02/2024",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "0985897",
+                  "PE_PRD": "UCC",
+                  "PE_AMOUNT": "2000.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "05/09/2023",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "PPB002785",
+                  "PE_PRD": "CAL",
+                  "PE_AMOUNT": "11100.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFA": "ហ៊ឹម",
+                    "PE_NM1A": "ចាន់សេងភួងផល្លា",
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "31/05/2023",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "0902129",
+                  "PE_PRD": "PEL",
+                  "PE_AMOUNT": "3000.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "24/03/2023",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "0884942",
+                  "PE_PRD": "CDL",
+                  "PE_AMOUNT": "465.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "21/09/2022",
+                  "PE_ENQR": "JACCS MICROFINANCE (CAMBODIA) PLC.",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "JMCHO202209001881",
+                  "PE_PRD": "MTL",
+                  "PE_AMOUNT": "3600.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFA": "ហុឹម",
+                    "PE_NM1A": "ចាន់សេងភួងផល្លា",
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "20/05/2022",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "0806719",
+                  "PE_PRD": "CDL",
+                  "PE_AMOUNT": "230.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "06/01/2022",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "0777463",
+                  "PE_PRD": "MBL",
+                  "PE_AMOUNT": "299.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "11/09/2021",
+                  "PE_ENQR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "0748783",
+                  "PE_PRD": "MBL",
+                  "PE_AMOUNT": "278.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFE": "HIM",
+                    "PE_NM1E": "CHANSENGPHOUNGPHALLA"
+                  }
+                },
+                {
+                  "PE_DATE": "09/11/2020",
+                  "PE_ENQR": "ACTIVE PEOPLE'S MICROFINANCE INSTITUTION PLC.",
+                  "PE_TYPE": "NA",
+                  "PE_ACCT": "S",
+                  "PE_MEMB_REF": "APHO HIM CHANSENGPHOUNGPHALLA",
+                  "PE_PRD": "MTL",
+                  "PE_AMOUNT": "2250.00",
+                  "PE_CURR": "USD",
+                  "PE_APPL": "P",
+                  "PE_NAME": {
+                    "PE_NMFA": "ហ៊ឹម",
+                    "PE_NM1A": "ចាន់សេងភួងផល្លា",
+                    "PE_NMFE": "Him",
+                    "PE_NM1E": "Chansengphoungphalla"
+                  }
+                }
+              ],
+              "ACC_DETAILS": [
+                {
+                  "ACC_CRDTR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "ACC_PRD": "PEL",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "112001941303",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "3000.00",
+                  "ACC_ISSU_DT": "09/08/2024",
+                  "ACC_PROD_EXP_DT": "02/08/2027",
+                  "ACC_STATUS": "N",
+                  "ACC_CLSD_DT": "",
+                  "ACC_TNR": "36",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "135.00",
+                  "ACC_SEC": "NO",
+                  "ACC_CUB": "2882.57",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "135.00",
+                  "ACC_LAST_PAY_DT": "02/10/2024",
+                  "ACC_AS_OF_DT": "31/10/2024",
+                  "ACC_NXT_DU_DT": "02/11/2024",
+                  "ACC_SUMMRY": "00Q",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "L"
+                },
+                {
+                  "ACC_CRDTR": "WING BANK (CAMBODIA) PLC",
+                  "ACC_PRD": "UCC",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "TRCC8401000001684",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "2000.00",
+                  "ACC_ISSU_DT": "02/08/2024",
+                  "ACC_PROD_EXP_DT": "31/08/2029",
+                  "ACC_STATUS": "N",
+                  "ACC_CLSD_DT": "",
+                  "ACC_TNR": "60",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "145.28",
+                  "ACC_SEC": "NO",
+                  "ACC_CUB": "2000.00",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "142.28",
+                  "ACC_LAST_PAY_DT": "14/10/2024",
+                  "ACC_AS_OF_DT": "31/10/2024",
+                  "ACC_NXT_DU_DT": "15/11/2024",
+                  "ACC_SUMMRY": "00QQ",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "L"
+                },
+                {
+                  "ACC_CRDTR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "ACC_PRD": "UCC",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "21090004540499",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "1000.00",
+                  "ACC_ISSU_DT": "01/03/2024",
+                  "ACC_PROD_EXP_DT": "31/03/2028",
+                  "ACC_STATUS": "N",
+                  "ACC_CLSD_DT": "",
+                  "ACC_TNR": "0",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "35.00",
+                  "ACC_SEC": "NO",
+                  "ACC_CUB": "109.27",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "800.00",
+                  "ACC_LAST_PAY_DT": "02/10/2024",
+                  "ACC_AS_OF_DT": "31/10/2024",
+                  "ACC_NXT_DU_DT": "02/11/2024",
+                  "ACC_SUMMRY": "000Q000N",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "S"
+                },
+                {
+                  "ACC_CRDTR": "JACCS MICROFINANCE (CAMBODIA) PLC.",
+                  "ACC_PRD": "MTL",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "001NTUL000001043923",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "3000.00",
+                  "ACC_ISSU_DT": "23/09/2022",
+                  "ACC_PROD_EXP_DT": "02/10/2026",
+                  "ACC_STATUS": "N",
+                  "ACC_CLSD_DT": "",
+                  "ACC_TNR": "48",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "89.00",
+                  "ACC_SEC": "MV",
+                  "ACC_CUB": "1759.15",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "204.00",
+                  "ACC_LAST_PAY_DT": "02/10/2024",
+                  "ACC_AS_OF_DT": "31/10/2024",
+                  "ACC_NXT_DU_DT": "02/11/2024",
+                  "ACC_SUMMRY": "000000000000000000000000",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "L"
+                },
+                {
+                  "ACC_CRDTR": "WING BANK (CAMBODIA) PLC",
+                  "ACC_PRD": "PEL",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "0141008000399",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "50.00",
+                  "ACC_ISSU_DT": "02/08/2024",
+                  "ACC_PROD_EXP_DT": "17/08/2024",
+                  "ACC_STATUS": "C",
+                  "ACC_CLSD_DT": "17/08/2024",
+                  "ACC_TNR": "1",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "50.00",
+                  "ACC_SEC": "NO",
+                  "ACC_CUB": "0.00",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "50.00",
+                  "ACC_LAST_PAY_DT": "17/08/2024",
+                  "ACC_AS_OF_DT": "18/08/2024",
+                  "ACC_NXT_DU_DT": "",
+                  "ACC_SUMMRY": "CQ",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "S"
+                },
+                {
+                  "ACC_CRDTR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "ACC_PRD": "PEL",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "102001642246",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "3000.00",
+                  "ACC_ISSU_DT": "01/06/2023",
+                  "ACC_PROD_EXP_DT": "02/06/2026",
+                  "ACC_STATUS": "C",
+                  "ACC_CLSD_DT": "13/08/2024",
+                  "ACC_TNR": "36",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "127.00",
+                  "ACC_SEC": "NO",
+                  "ACC_CUB": "0.00",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "2159.93",
+                  "ACC_LAST_PAY_DT": "13/08/2024",
+                  "ACC_AS_OF_DT": "13/08/2024",
+                  "ACC_NXT_DU_DT": "",
+                  "ACC_SUMMRY": "C0000000000000QQ",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "L"
+                },
+                {
+                  "ACC_CRDTR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "ACC_PRD": "CDL",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "101003555664",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "465.00",
+                  "ACC_ISSU_DT": "25/03/2023",
+                  "ACC_PROD_EXP_DT": "02/04/2024",
+                  "ACC_STATUS": "C",
+                  "ACC_CLSD_DT": "08/04/2024",
+                  "ACC_TNR": "12",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "44.00",
+                  "ACC_SEC": "NO",
+                  "ACC_CUB": "0.00",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "44.00",
+                  "ACC_LAST_PAY_DT": "08/04/2024",
+                  "ACC_AS_OF_DT": "08/04/2024",
+                  "ACC_NXT_DU_DT": "",
+                  "ACC_SUMMRY": "C00000000000QQQ",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "S"
+                },
+                {
+                  "ACC_CRDTR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "ACC_PRD": "CDL",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "101003311261",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "230.00",
+                  "ACC_ISSU_DT": "23/05/2022",
+                  "ACC_PROD_EXP_DT": "02/12/2022",
+                  "ACC_STATUS": "C",
+                  "ACC_CLSD_DT": "03/12/2022",
+                  "ACC_TNR": "6",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "38.00",
+                  "ACC_SEC": "NO",
+                  "ACC_CUB": "0.00",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "38.00",
+                  "ACC_LAST_PAY_DT": "03/12/2022",
+                  "ACC_AS_OF_DT": "08/12/2022",
+                  "ACC_NXT_DU_DT": "",
+                  "ACC_SUMMRY": "C11110QQ",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "S"
+                },
+                {
+                  "ACC_CRDTR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "ACC_PRD": "MBL",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "101003219368",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "299.00",
+                  "ACC_ISSU_DT": "06/01/2022",
+                  "ACC_PROD_EXP_DT": "02/01/2023",
+                  "ACC_STATUS": "C",
+                  "ACC_CLSD_DT": "03/01/2023",
+                  "ACC_TNR": "12",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "30.00",
+                  "ACC_SEC": "NO",
+                  "ACC_CUB": "0.00",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "30.00",
+                  "ACC_LAST_PAY_DT": "03/01/2023",
+                  "ACC_AS_OF_DT": "11/01/2023",
+                  "ACC_NXT_DU_DT": "",
+                  "ACC_SUMMRY": "C01111000000Q",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "S"
+                },
+                {
+                  "ACC_CRDTR": "AEON SPECIALIZED BANK (CAMBODIA) PLC",
+                  "ACC_PRD": "MBL",
+                  "ACC_GRP_REF": "",
+                  "ACC_ACC_NO": "101003120975",
+                  "ACC_RST_LOAN": "N",
+                  "ACC_CURR": "USD",
+                  "ACC_LIMIT": "278.00",
+                  "ACC_ISSU_DT": "13/09/2021",
+                  "ACC_PROD_EXP_DT": "02/10/2022",
+                  "ACC_STATUS": "C",
+                  "ACC_CLSD_DT": "03/10/2022",
+                  "ACC_TNR": "12",
+                  "ACC_FRQ": "M",
+                  "ACC_INSTL": "28.00",
+                  "ACC_SEC": "NO",
+                  "ACC_CUB": "0.00",
+                  "ACC_ODB": "0.00",
+                  "ACC_LAST_AMT_PD": "28.00",
+                  "ACC_LAST_PAY_DT": "03/10/2022",
+                  "ACC_AS_OF_DT": "31/10/2022",
+                  "ACC_NXT_DU_DT": "",
+                  "ACC_SUMMRY": "C11000000000QQ",
+                  "ACC_CAPL": "P",
+                  "ACC_LOAN_TYPE": "S"
+                }
+              ],
+              "ADDRESSES": [
+                {
+                  "CA_LOAD_DT": "19/11/2024",
+                  "CA_CADT": "RESID",
+                  "CA_PROV": "12",
+                  "CA_DIST": "1209",
+                  "CA_COMM": "120917",
+                  "CA_HOUSE": "N/A",
+                  "CA_STREET": "N/A",
+                  "CA_CAD9": "KHM"
+                },
+                {
+                  "CA_LOAD_DT": "31/10/2024",
+                  "CA_CADT": "RESID",
+                  "CA_PROV": "12",
+                  "CA_DIST": "1209",
+                  "CA_COMM": "120917",
+                  "CA_VILL": "12091705",
+                  "CA_HOUSE": "N/A",
+                  "CA_STREET": "N/A",
+                  "CA_CAD9": "KHM"
+                },
+                {
+                  "CA_LOAD_DT": "05/07/2024",
+                  "CA_CADT": "RESID",
+                  "CA_PROV": "12",
+                  "CA_DIST": "1214",
+                  "CA_COMM": "121406",
+                  "CA_VILL": "12140605",
+                  "CA_HOUSE": "N/A",
+                  "CA_STREET": "N/A",
+                  "CA_CAD9": "KHM"
+                }
+              ],
+              "EMPLOYERS": [
+                {
+                  "EDLD": "28/11/2024",
+                  "ETYP": "C",
+                  "ESLF": "N",
+                  "EOCE": "ADMINISTRATION",
+                  "ELEN": "108",
+                  "ETMS": "1690.00",
+                  "ECURR": "USD",
+                  "ENME": "SIN CHN HONG",
+                  "EADR": {
+                    "EA_CADT": "WORK",
+                    "EA_PROV": "12",
+                    "EA_DIST": "1214",
+                    "EA_COMM": "121402",
+                    "EA_VILL": "12140208",
+                    "EA_AD9": "KHM"
+                  }
+                },
+                {
+                  "EDLD": "16/08/2024",
+                  "ETYP": "C",
+                  "ESLF": "N",
+                  "EOCE": "HR MANAGER",
+                  "ELEN": "0",
+                  "ETMS": "1686.00",
+                  "ECURR": "USD",
+                  "ENME": "SIN CHNHONG MANUFATURING",
+                  "EADR": {
+                    "EA_CADT": "",
+                    "EA_PROV": "12",
+                    "EA_DIST": "1214",
+                    "EA_COMM": "121406",
+                    "EA_VILL": "12140606",
+                    "EA_AD9": "KHM"
+                  }
+                },
+                {
+                  "EDLD": "06/08/2024",
+                  "ETYP": "C",
+                  "ESLF": "N",
+                  "EOCE": "EMPLOYEE",
+                  "ELEN": "0",
+                  "ETMS": "1686.00",
+                  "ECURR": "USD",
+                  "ENME": "SIN CHN HONG CAMBODIA PLA",
+                  "EADR": {
+                    "EA_CADT": "",
+                    "EA_PROV": "12",
+                    "EA_DIST": "1214",
+                    "EA_COMM": "121405",
+                    "EA_VILL": "12140506",
+                    "EA_AD9": "KHM"
+                  }
+                }
+              ],
+              "ADVISORY_SUMMARY_TEXT": {
+                "ADVISORY_TEXT": "NOADV"
+              },
+              "SUMMARY": {
+                "CNT_PE": "18",
+                "CNT_MTDE": "2",
+                "CNT_ACC": "10",
+                "CNT_ACC_NORM": "4",
+                "CNT_ACC_DELQ": "0",
+                "CNT_ACC_CLO": "6",
+                "CNT_ACC_REJ": "0",
+                "CNT_ACC_WRO": "0",
+                "CNT_GACC": "0",
+                "CNT_GACC_NORM": "0",
+                "CNT_GACC_DELQ": "0",
+                "CNT_GACC_ACC_CLO": "0",
+                "CNT_GACC_REJ": "0",
+                "CNT_GACC_WRO": "0",
+                "EISDT": "13/09/2021",
+                "TOT_LIMITS": [
+                  {
+                    "TOT_LIM_CURR": "USD",
+                    "TOT_LIM": "13322.00"
+                  }
+                ],
+                "TOT_GLIMITS": [
+                  {
+                    "TOT_GLIM_CURR": "",
+                    "TOT_GLIM": "0.00"
+                  }
+                ],
+                "TOT_LIABILITIES": [
+                  {
+                    "TOT_LIAB_CURR": "USD",
+                    "TOT_LIAB": "6750.99"
+                  }
+                ],
+                "TOT_GLIABILITIES": [
+                  {
+                    "TOT_GLIAB_CURR": "",
+                    "TOT_GLIAB": "0.00"
+                  }
+                ],
+                "TOT_WO_AMT": [
+                  {
+                    "TOT_WO_CURR": "",
+                    "TOT_WO": "0.00"
+                  }
+                ],
+                "TOT_GWO_AMT": [
+                  {
+                    "TOT_GWO_CURR": "",
+                    "TOT_GWO": "0.00"
+                  }
+                ],
+                "TOT_WO_OS_BALANCE": [
+                  {
+                    "TOT_WO_OS_CURR": "",
+                    "TOT_WO_OS_BAL": "0.00"
+                  }
+                ],
+                "TOT_GWO_OS_BALANCE": [
+                  {
+                    "TOT_GWO_OS_CURR": "",
+                    "TOT_GWO_OS_BAL": "0.00"
+                  }
+                ]
+              },
+              "SCORE": {
+                "SC_SCORE": "883",
+                "SC_SCORECARD": "",
+                "SC_SCOREINDEX": "4",
+                "SC_ODDS": "",
+                "SC_BAD": "0.87",
+                "SC_MINIMUM": "100",
+                "SC_MAXIMUM": "1400"
+              }
+            }
+          ],
+          "DISCLAIMER": {
+            "DI_TEXT": "This information has been collated from various sources. It does not represent the opinion of Credit Bureau Cambodia and Credit Bureau Cambodia assumes no responsibility for it. Credit Bureau Cambodia will not be liable (in contract or otherwise whatsoever) with respect to the collation or supply of the information or any use made of it, whether in relation to its accuracy or completeness or any other matter whatsoever. The information is supplied on a confidential basis to you and not for the use or reliance of any other party except any person on whose behalf you have sought the information."
+          }
+        }
+      }
+    }
+  }
+}

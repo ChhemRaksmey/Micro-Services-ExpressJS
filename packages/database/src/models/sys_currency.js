@@ -1,81 +1,78 @@
+const { buildInsert, buildUpdate} = require("../query-builder");
+
+const COLUMNS = [
+  "id_currency",
+  "full_name",
+  "symbol",
+  "buy_rate",
+  "sell_rate",
+  "middle_rate"
+];
+
+function toCamelCase(value) {
+  return value.replace(/_([a-z])/g, (_match, letter) => letter.toUpperCase());
+}
+
 class SysCurrencyEntity {
   constructor(data) {
-    this.idCurrency = data.id_currency;
-    this.fullName = data.full_name;
+    for (const [key, value] of Object.entries(data)) {
+      this[toCamelCase(key)] = value;
+    }
   }
 }
 
 class SysCurrencyRepository {
+
   constructor(pool) {
     this.pool = pool;
   }
 
   async findAll() {
-    const result = await this.pool.query(
-      "SELECT id_currency, full_name FROM sys_currency ORDER BY full_name ASC"
-    );
-
+    const result = await this.pool.query("SELECT * FROM sys_currency ORDER BY full_name ASC");
     return result.rows.map((row) => new SysCurrencyEntity(row));
   }
 
   async findByPk(id) {
-    const result = await this.pool.query(
-      `SELECT id_currency, full_name
-       FROM sys_currency
-       WHERE id_currency = $1`,
-      [id]
-    );
-
+    const result = await this.pool.query("SELECT * FROM sys_currency WHERE id_currency = $1", [id]);
     return result.rows[0] ? new SysCurrencyEntity(result.rows[0]) : null;
   }
 
-  async existsByCurrencyCode(currencyCode, excludeId) {
+  async exists(idAcquisition, excludeId) {
     const result = await this.pool.query(
-      `SELECT 1
-       FROM sys_currency
-       WHERE id_currency = $1
-         AND ($2::VARCHAR IS NULL OR id_currency <> $2)
+      `SELECT 1 FROM sys_currency
+       WHERE id_currency = $1 AND ($2::VARCHAR IS NULL OR id_currency <> $2)
        LIMIT 1`,
-      [currencyCode, excludeId || null]
+      [idAcquisition, excludeId || null]
     );
 
     return result.rowCount > 0;
   }
 
   async create(data) {
-    const result = await this.pool.query(
-      `INSERT INTO sys_currency (id_currency, full_name)
-       VALUES ($1, $2)
-       RETURNING id_currency, full_name`,
-      [
-        data.idCurrency.trim(),
-        data.fullName.trim()
-      ]
-    );
-
+    const query = buildInsert("sys_currency", data, "*", COLUMNS);
+    const result = await this.pool.query(query.text, query.values);
     return new SysCurrencyEntity(result.rows[0]);
   }
 
   async update(id, data) {
-    const currentCurrency = await this.findByPk(id);
 
-    if (!currentCurrency) {
-      return null;
-    }
+    const record = await this.findByPk(id);
+    if (!record) return null;
 
-    const result = await this.pool.query(
-      `UPDATE sys_currency
-       SET full_name = $1
-       WHERE id_currency = $2
-       RETURNING id_currency, full_name`,
-      [
-        data.fullName.trim(),
-        id
-      ]
+    const query = buildUpdate(
+      "sys_currency",
+      data,
+      "id_currency",
+      id,
+      "*",
+      COLUMNS
     );
+    if (!query) return record;
 
+    const result = await this.pool.query(query.text, query.values);
     return new SysCurrencyEntity(result.rows[0]);
   }
+  
 }
 
 module.exports = SysCurrencyRepository;
