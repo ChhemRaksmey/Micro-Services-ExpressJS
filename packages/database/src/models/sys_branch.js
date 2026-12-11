@@ -1,10 +1,23 @@
-const crypto = require("node:crypto");
+const {
+  buildInsert,
+  buildUpdate
+} = require("../query-builder");
+
+const COLUMNS = [
+  "id_branch",
+  "short_name",
+  "full_name",
+];
+
+function toCamelCase(value) {
+  return value.replace(/_([a-z])/g, (_match, letter) => letter.toUpperCase());
+}
 
 class SysBranchEntity {
   constructor(data) {
-    this.idBranch = data.id_branch;
-    this.shortName = data.short_name;
-    this.fullName = data.full_name;
+    for (const [key, value] of Object.entries(data)) {
+      this[toCamelCase(key)] = value;
+    }
   }
 }
 
@@ -15,82 +28,44 @@ class SysBranchRepository {
   }
 
   async findAll() {
-    const result = await this.pool.query(`SELECT * FROM sys_branch ORDER BY id_branch ASC`);
+    const result = await this.pool.query("SELECT * FROM sys_branch ORDER BY full_name ASC");
     return result.rows.map((row) => new SysBranchEntity(row));
   }
 
   async findByPk(id) {
-    const result = await this.pool.query(
-      `SELECT * FROM sys_branch WHERE id_branch = $1`,
-      [id]
-    );
-
+    const result = await this.pool.query("SELECT * FROM sys_branch WHERE id_branch = $1", [id]);
     return result.rows[0] ? new SysBranchEntity(result.rows[0]) : null;
   }
 
-  async existsByShortName(shortName, excludeId) {
+  async exists(idAcquisition, excludeId) {
     const result = await this.pool.query(
       `SELECT 1 FROM sys_branch
-       WHERE short_name = $1
-         AND ($2::VARCHAR IS NULL OR id_branch <> $2)
+       WHERE id_branch = $1 AND ($2::VARCHAR IS NULL OR id_branch <> $2)
        LIMIT 1`,
-      [shortName, excludeId || null]
+      [idAcquisition, excludeId || null]
     );
 
     return result.rowCount > 0;
   }
 
   async create(data) {
-    const result = await this.pool.query(
-      `INSERT INTO sys_branch (id_branch, short_name, full_name)
-       VALUES ($1, $2, $3)
-       RETURNING id_branch, short_name, full_name`,
-      [
-        "KH001" + crypto.randomBytes(5).toString("hex"),
-        data.shortName.trim(),
-        data.fullName.trim()
-      ]
-    );
-
+    const query = buildInsert("sys_branch", data, "*", COLUMNS);
+    const result = await this.pool.query(query.text, query.values);
     return new SysBranchEntity(result.rows[0]);
   }
 
   async update(id, data) {
-    const currentBranch = await this.findByPk(id);
 
-    if (!currentBranch) {
-      return null;
-    }
+    const record = await this.findByPk(id);
+    if (!record) return null;
 
-    const values = {
-      shortName: data.shortName ?? currentBranch.shortName,
-      fullName: data.fullName ?? currentBranch.fullName
-    };
-    const result = await this.pool.query(
-      `UPDATE sys_branch
-       SET
-         short_name = $1,
-         full_name = $2
-       WHERE id_branch = $3
-       RETURNING id_branch, short_name, full_name`,
-      [
-        values.shortName.trim(),
-        values.fullName.trim(),
-        id
-      ]
-    );
+    const query = buildUpdate("sys_branch", data, "id_branch", id, "*", COLUMNS );
+    if (!query) return record;
 
+    const result = await this.pool.query(query.text, query.values);
     return new SysBranchEntity(result.rows[0]);
   }
-
-  async destroy(id) {
-    const result = await this.pool.query(
-      "DELETE FROM sys_branch WHERE id_branch = $1",
-      [id]
-    );
-
-    return result.rowCount;
-  }
+  
 }
 
 module.exports = SysBranchRepository;

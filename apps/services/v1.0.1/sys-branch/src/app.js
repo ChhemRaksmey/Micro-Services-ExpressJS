@@ -6,9 +6,9 @@ const {
 const ServiceController = require("./ServiceController");
 const ServiceRoutes = require("./routes");
 
-function createUserApp(sysBranchRepository, sessionRepository) {
+function serviceCreate(SysBranchRepository, sessionRepository) {
   const app = createApp();
-  const controller = new ServiceController(sysBranchRepository);
+  const controller = new ServiceController(SysBranchRepository);
   const routes = new ServiceRoutes(controller, sessionRepository);
 
   app.use("/sys-branch", routes.router);
@@ -18,4 +18,4 @@ function createUserApp(sysBranchRepository, sessionRepository) {
   return app;
 }
 
-module.exports = createUserApp;
+module.exports = serviceCreate;

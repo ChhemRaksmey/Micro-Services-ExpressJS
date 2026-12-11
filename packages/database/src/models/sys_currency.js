@@ -3,6 +3,15 @@ const {
   buildUpdate
 } = require("../query-builder");
 
+const COLUMNS = [
+  "id_currency",
+  "full_name",
+  "symbol",
+  "buy_rate",
+  "sell_rate",
+  "middle_rate"
+];
+
 function toCamelCase(value) {
   return value.replace(/_([a-z])/g, (_match, letter) => letter.toUpperCase());
 }
@@ -43,7 +52,7 @@ class SysCurrencyRepository {
   }
 
   async create(data) {
-    const query = buildInsert("sys_currency", data);
+    const query = buildInsert("sys_currency", data, "*", COLUMNS);
     const result = await this.pool.query(query.text, query.values);
     return new SysCurrencyEntity(result.rows[0]);
   }
@@ -53,7 +62,14 @@ class SysCurrencyRepository {
     const record = await this.findByPk(id);
     if (!record) return null;
 
-    const query = buildUpdate("sys_currency", data, "id_currency", id );
+    const query = buildUpdate(
+      "sys_currency",
+      data,
+      "id_currency",
+      id,
+      "*",
+      COLUMNS
+    );
     if (!query) return record;
 
     const result = await this.pool.query(query.text, query.values);

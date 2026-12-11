@@ -3,6 +3,26 @@ const {
   buildUpdate
 } = require("../query-builder");
 
+const COLUMNS = [
+  "id_acquisition_request",
+  "id_branch",
+  "id_dealer",
+  "id_officer",
+  "id_product",
+  "id_collat_type",
+  "collat_full_name",
+  "collat_issue_no",
+  "collat_issue_date",
+  "collat_market_value",
+  "collat_currency",
+  "collat_remark",
+  "req_amount",
+  "req_down_payment",
+  "req_currency",
+  "req_term",
+  "req_remark"
+];
+
 function toCamelCase(value) {
   return value.replace(/_([a-z])/g, (_match, letter) => letter.toUpperCase());
 }
@@ -43,7 +63,12 @@ class BckAcquisitionRequestRepository {
   }
 
   async create(data) {
-    const query = buildInsert("bck_acquisition_request", data);
+    const query = buildInsert(
+      "bck_acquisition_request",
+      data,
+      "*",
+      COLUMNS
+    );
     const result = await this.pool.query(query.text, query.values);
     return new BckAcquisitionEntity(result.rows[0]);
   }
@@ -53,7 +78,14 @@ class BckAcquisitionRequestRepository {
     const record = await this.findByPk(id);
     if (!record) return null;
 
-    const query = buildUpdate("bck_acquisition_request", data, "id_acquisition_request", id );
+    const query = buildUpdate(
+      "bck_acquisition_request",
+      data,
+      "id_acquisition_request",
+      id,
+      "*",
+      COLUMNS
+    );
     if (!query) return record;
 
     const result = await this.pool.query(query.text, query.values);

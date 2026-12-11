@@ -3,6 +3,7 @@ const createAuthenticationMiddleware = require("./middleware/authentication");
 const createUploadMiddleware = require("./middleware/upload");
 const Validator = require("./validator");
 const {
+  discoverLocalServices,
   discoverServices,
   loadServiceConfig
 } = require("./service-discovery");
@@ -62,6 +63,7 @@ module.exports = {
   createAuthenticationMiddleware,
   createUploadMiddleware,
   createApp,
+  discoverLocalServices,
   discoverServices,
   errorHandler,
   notFoundHandler,

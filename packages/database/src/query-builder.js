@@ -8,20 +8,27 @@ function assertIdentifier(identifier) {
   if (!/^[a-z_][a-z0-9_]*$/i.test(identifier)) {
     throw new Error(`Invalid SQL identifier: ${identifier}`);
   }
+
+  return identifier;
 }
 
-function getWritableFields(data) {
+function getWritableFields(data, allowedColumns) {
+  const allowedColumnSet = allowedColumns
+    ? new Set(allowedColumns.map(assertIdentifier))
+    : null;
+
   return Object.entries(data)
     .filter(([, value]) => value !== undefined && value !== null)
     .map(([key, value]) => ({
       column: toSnakeCase(key),
       value
-    }));
+    }))
+    .filter(({ column }) => !allowedColumnSet || allowedColumnSet.has(column));
 }
 
-function buildInsert(table, data, returning = "*") {
+function buildInsert(table, data, returning = "*", allowedColumns) {
   assertIdentifier(table);
-  const fields = getWritableFields(data);
+  const fields = getWritableFields(data, allowedColumns);
 
   if (fields.length === 0) {
     throw new Error("No fields provided for insert");
@@ -38,10 +45,17 @@ function buildInsert(table, data, returning = "*") {
   };
 }
 
-function buildUpdate(table, data, whereColumn, whereValue, returning = "*") {
+function buildUpdate(
+  table,
+  data,
+  whereColumn,
+  whereValue,
+  returning = "*",
+  allowedColumns
+) {
   assertIdentifier(table);
   assertIdentifier(whereColumn);
-  const fields = getWritableFields(data);
+  const fields = getWritableFields(data, allowedColumns);
 
   if (fields.length === 0) {
     return null;

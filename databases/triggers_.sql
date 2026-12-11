@@ -22,8 +22,6 @@ EXECUTE FUNCTION fn_tg_bck_acquisition_request_bi();
 
 
 
-
-
 DROP FUNCTION IF EXISTS fn_tg_bck_acquisition_bi CASCADE;
 CREATE OR REPLACE FUNCTION fn_tg_bck_acquisition_bi()
 RETURNS TRIGGER AS $$
@@ -45,3 +43,23 @@ FOR EACH ROW
 EXECUTE FUNCTION fn_tg_bck_acquisition_bi();
 
 
+
+DROP FUNCTION IF EXISTS fn_tg_sys_user_bi CASCADE;
+CREATE OR REPLACE FUNCTION fn_tg_sys_user_bi()
+RETURNS TRIGGER AS $$
+BEGIN
+
+    IF NEW.id_user IS NULL OR NEW.id_user = '' THEN
+        NEW.id_user := fn_generate_id('USR', TRUE, FALSE, 6);
+    END IF;
+    
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+
+DROP TRIGGER IF EXISTS tg_fn_tg_sys_user_bi ON sys_user CASCADE;
+CREATE TRIGGER tg_fn_tg_sys_user_bi
+BEFORE INSERT ON sys_user
+FOR EACH ROW
+EXECUTE FUNCTION fn_tg_sys_user_bi();

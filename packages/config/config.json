@@ -7,7 +7,7 @@
     "password": "123456789",
     "ssl": false
   },
-  "sessionTtlMinutes": 5,
+  "sessionTtlMinutes": 15,
   "ports": {
     
     "gateway": 3000,
@@ -15,15 +15,26 @@
 
     "auth": 9999,
     
-    "sys-user": 1001,
-    "sys-branch": 1002,
-    "sys-currency": 1003,
+    "sys-user": 9001,
+    "sys-branch": 9002,
+    "sys-currency": 9003,
 
     "bck-acquisition": 2001,
     "bck-acquisition-request": 2002,
     "bck-documents-upload": 2003
 
   },
+  "hosts": {
+    "auth": "127.0.0.1",
+    "sys-user": "127.0.0.1",
+    "sys-branch": "127.0.0.1",
+    "sys-currency": "127.0.0.1",
+    "bck-acquisition": "127.0.0.1",
+    "bck-acquisition-request": "127.0.0.1",
+    "bck-documents-upload": "127.0.0.1",
+    "file": "127.0.0.1"
+  },
+  "remoteServices": {},
   "files": {
     "storageDir": "uploads",
     "maxSizeMB": 5

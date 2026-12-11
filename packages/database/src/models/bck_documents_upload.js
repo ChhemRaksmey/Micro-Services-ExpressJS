@@ -3,6 +3,17 @@ const {
   buildUpdate
 } = require("../query-builder");
 
+const COLUMNS = [
+  "id_document",
+  "category_name",
+  "linked_id",
+  "application_id",
+  "upload_datetime",
+  "origin_file_name",
+  "origin_file_size",
+  "origin_extension"
+];
+
 function toCamelCase(value) {
   return value.replace(/_([a-z])/g, (_match, letter) => letter.toUpperCase());
 }
@@ -41,7 +52,7 @@ class BckDocumentsUploadRepository {
   }
 
   async create(data) {
-    const query = buildInsert("bck_documents_upload", data);
+    const query = buildInsert("bck_documents_upload", data, "*", COLUMNS);
     const result = await this.pool.query(query.text, query.values);
     return new BckDocumentsUploadEntity(result.rows[0]);
   }
@@ -58,7 +69,12 @@ class BckDocumentsUploadRepository {
 
       const createdRecords = [];
       for (const record of records) {
-        const query = buildInsert("bck_documents_upload", record);
+        const query = buildInsert(
+          "bck_documents_upload",
+          record,
+          "*",
+          COLUMNS
+        );
         const result = await client.query(query.text, query.values);
         createdRecords.push(new BckDocumentsUploadEntity(result.rows[0]));
       }
@@ -78,7 +94,14 @@ class BckDocumentsUploadRepository {
     const record = await this.findByPk(id);
     if (!record) return null;
 
-    const query = buildUpdate("bck_documents_upload", data, "id_document", id );
+    const query = buildUpdate(
+      "bck_documents_upload",
+      data,
+      "id_document",
+      id,
+      "*",
+      COLUMNS
+    );
     if (!query) return record;
 
     const result = await this.pool.query(query.text, query.values);

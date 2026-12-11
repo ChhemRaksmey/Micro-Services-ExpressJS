@@ -65,12 +65,40 @@ The repository includes a shared `packages/config/config.json` for database, ser
     "user": 3002,
     "file": 3003
   },
+  "remoteServices": {},
   "files": {
     "storageDir": "uploads",
     "maxSizeMB": 5
   }
 }
 ```
+
+### Run a service on another server
+
+Add a `remoteServices` entry keyed by the service's `portKey`:
+
+```json
+{
+  "remoteServices": {
+    "sys-user": {
+      "name": "@app/v1.0.1-sys-user",
+      "route": "/v1.0.1/sys-user",
+      "host": "10.0.0.25",
+      "port": 9001
+    }
+  }
+}
+```
+
+When this entry exists:
+
+- `npm run start` does not start `sys-user` from `apps/services`.
+- The gateway proxies `/v1.0.1/sys-user` to `http://10.0.0.25:9001`.
+- The remote server must run that service and expose the same port.
+- The local `apps/services` folder may remain in the repository, but it is ignored by the startup script for that service.
+- Use `remoteServices: {}` to run every service locally.
+
+The route is stripped at its parent prefix before forwarding. For example, `/v1.0.1/sys-user` forwards `/sys-user` to the remote service. A direct route such as `/auth` is forwarded without stripping.
 
 `packages/config/config.json` is ignored by Git. `.env` is only used for runtime flags such as `NODE_ENV` and `LOG_LEVEL`.
 

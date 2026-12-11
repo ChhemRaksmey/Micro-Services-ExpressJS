@@ -28,7 +28,9 @@ test("sys-currency repository updates full_name", async () => {
   const repository = new SysCurrencyRepository(pool);
 
   const result = await repository.update("KHR", {
-    fullName: "KHMER REIL"
+    fullName: "KHMER REIL",
+    items: ["not", "a", "column"],
+    unexpectedField: "ignored"
   });
 
   assert.equal(result.fullName, "KHMER REIL");
