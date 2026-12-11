@@ -25,9 +25,9 @@ class ServiceController {
       const records = await this.documentsRepository.createMany(
         files.map((file) => ({
           id_document: file.filename,
-          category_name: "",
-          linked_id: "",
-          application_id: "",
+          category_name: req.body.category_name ?? "",
+          linked_id: req.body.linked_id ?? "",
+          application_id: req.body.linked_id ?? "",
           origin_file_name: file.originalName,
           origin_file_size: file.size,
           origin_extension: file.mimeType,

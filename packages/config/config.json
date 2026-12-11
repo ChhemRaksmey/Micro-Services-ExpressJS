@@ -9,14 +9,20 @@
   },
   "sessionTtlMinutes": 5,
   "ports": {
+    
     "gateway": 3000,
-    "auth": 3001,
-    "sys-user": 3002,
-    "sys-branch": 3003,
-    "bck-acquisition": 3004,
-    "bck-acquisition-request": 3005,
-    "bck-documents-upload": 3006,
-    "file": 3007
+    "file": 3001,
+
+    "auth": 9999,
+    
+    "sys-user": 1001,
+    "sys-branch": 1002,
+    "sys-currency": 1003,
+
+    "bck-acquisition": 2001,
+    "bck-acquisition-request": 2002,
+    "bck-documents-upload": 2003
+
   },
   "files": {
     "storageDir": "uploads",
