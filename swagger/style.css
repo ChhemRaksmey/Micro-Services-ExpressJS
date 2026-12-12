@@ -1,0 +1,336 @@
+/* =========================================
+   SMOOTH DARK MODE UI & SEAMLESS CARDS
+   ========================================= */
+
+/* Page Background - Deep Slate */
+body {
+  background-color: #0f172a; 
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #e2e8f0; /* Soft white text */
+}
+
+/* Hide Swagger Topbar, Info, and the Servers block */
+.swagger-ui .topbar { display: none; }
+.swagger-ui .info { display: none !important; }
+.swagger-ui .scheme-container { display: none !important; } 
+
+/* --- SEARCH BAR --- */
+.search-container {
+  display: flex;
+  justify-content: center; /* Centers it */
+  margin: 30px auto;
+  width: 100%;
+}
+
+#search-bar {
+  width: 100%;
+  max-width: 500px; /* Medium size */
+  padding: 14px 20px;
+  border-radius: 8px; 
+  border: 1px solid #334155; /* Dark border */
+  font-size: 16px;
+  outline: none;
+  
+  /* Blend with background */
+  background-color: #0f172a !important; 
+  color: #f8fafc; /* White text */
+  
+  transition: all 0.2s ease;
+}
+
+#search-bar:focus {
+  border-color: #3b82f6; /* Blue border when clicked */
+  background-color: #0f172a !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+#search-bar::placeholder {
+  color: #64748b; /* Muted grey placeholder */
+}
+
+/* --- ENDPOINT CARDS --- */
+.swagger-ui .opblock {
+  background: transparent !important; 
+  border: 1px solid #334155 !important; /* Dark borders */
+  border-radius: 6px !important;
+  box-shadow: none !important; 
+  margin-bottom: 12px !important;
+}
+
+.swagger-ui .opblock .opblock-summary {
+  background: #0f172a !important; 
+  border-radius: 6px !important;
+}
+
+/* The inner area when you expand an endpoint */
+.swagger-ui .opblock-body {
+  background: #1e293b !important; /* Slightly lighter than page */
+  border-top: 1px solid #334155 !important;
+}
+
+/* Text Styling */
+.swagger-ui .opblock-summary-path { 
+  color: #f8fafc !important; /* White */
+  font-weight: 500 !important; 
+}
+.swagger-ui .opblock-summary-description { 
+  color: #94a3b8 !important; /* Muted grey */
+  font-size: 13px !important; 
+}
+.swagger-ui .opblock-tag { 
+  color: #cbd5e1 !important; 
+  border-bottom: 1px solid #334155 !important; 
+  font-weight: 600 !important; 
+}
+.swagger-ui .opblock-tag small { color: #64748b !important; }
+
+/* Text inside expanded sections */
+.swagger-ui .opblock-description-wrapper p, 
+.swagger-ui .opblock-external-docs-wrapper p, 
+.swagger-ui .opblock-title_normal p,
+.swagger-ui table thead tr td, 
+.swagger-ui table thead tr th {
+  color: #cbd5e1 !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+/* Inputs inside endpoints */
+.swagger-ui .parameters-col_description input[type=text] {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #475569 !important;
+}
+
+/* JSON Payload / Response Boxes */
+.swagger-ui .model-box, 
+.swagger-ui .highlight-code,
+.swagger-ui .microlight {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+/* --- METHOD BADGES (Dark Mode Colors) --- */
+/* GET - Blue */
+.swagger-ui .opblock.opblock-get { border-left: 3px solid #3b82f6 !important; }
+.swagger-ui .opblock.opblock-get .opblock-summary-method { background: #1e3a8a !important; color: #93c5fd !important; }
+
+/* POST - Green */
+.swagger-ui .opblock.opblock-post { border-left: 3px solid #10b981 !important; }
+.swagger-ui .opblock.opblock-post .opblock-summary-method { background: #064e3b !important; color: #6ee7b7 !important; }
+
+/* PUT - Yellow/Orange */
+.swagger-ui .opblock.opblock-put { border-left: 3px solid #f59e0b !important; }
+.swagger-ui .opblock.opblock-put .opblock-summary-method { background: #78350f !important; color: #fcd34d !important; }
+
+/* PATCH - Purple */
+.swagger-ui .opblock.opblock-patch { border-left: 3px solid #8b5cf6 !important; }
+.swagger-ui .opblock.opblock-patch .opblock-summary-method { background: #4c1d95 !important; color: #d8b4fe !important; }
+
+/* DELETE - Red */
+.swagger-ui .opblock.opblock-delete { border-left: 3px solid #ef4444 !important; }
+.swagger-ui .opblock.opblock-delete .opblock-summary-method { background: #7f1d1d !important; color: #fca5a5 !important; }
+
+/* --- AUTHORIZE BUTTON & MODAL --- */
+.swagger-ui .btn.authorize {
+  background-color: #0f172a !important;
+  color: #10b981 !important; 
+  border: 1px solid #10b981 !important;
+}
+.swagger-ui .btn.authorize svg { fill: #10b981 !important; }
+
+.swagger-ui .dialog-ux .modal-ux {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+}
+.swagger-ui .dialog-ux .modal-ux-header h3,
+.swagger-ui .dialog-ux .modal-ux-content h4,
+.swagger-ui .dialog-ux .modal-ux-content label { color: #f8fafc !important; }
+.swagger-ui .dialog-ux .modal-ux-content p { color: #cbd5e1 !important; }
+.swagger-ui .dialog-ux input {
+  background: #0f172a !important;
+  color: #fff !important;
+  border: 1px solid #475569 !important;
+}
+.swagger-ui .dialog-ux .btn-done { background: #10b981 !important; color: #fff !important; }
+.swagger-ui .dialog-ux .btn-cancel { border: 1px solid #475569 !important; color: #cbd5e1 !important; }
+
+
+/* =========================================
+   FIX BRIGHT SWAGGER UI ELEMENTS (DARK MODE)
+   ========================================= */
+
+/* 1. Fix the Parameters and Responses headers (The light grey bars) */
+.swagger-ui .opblock-section-header {
+  background: #1e293b !important;
+  border-bottom: 1px solid #334155 !important;
+  box-shadow: none !important;
+}
+
+.swagger-ui .opblock-section-header h4,
+.swagger-ui .opblock-section-header label {
+  color: #f8fafc !important;
+}
+
+/* Fix the horizontal blue line under "Parameters" */
+.swagger-ui .opblock-section-header .tab {
+  border-bottom-color: #3b82f6 !important;
+}
+
+/* 2. Fix the "Try it out" button */
+.swagger-ui .btn.try-out__btn {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #475569 !important;
+}
+.swagger-ui .btn.try-out__btn:hover {
+  background: #334155 !important;
+}
+
+/* 3. Fix the "application/json" dropdown and other selects */
+.swagger-ui select {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #475569 !important;
+  box-shadow: none !important;
+}
+
+/* 4. Fix the inner response blocks (make them blend darkly) */
+.swagger-ui .responses-inner {
+  background: #0f172a !important;
+}
+
+.swagger-ui .response-col_status,
+.swagger-ui .response-col_description,
+.swagger-ui .response-col_links {
+  color: #cbd5e1 !important;
+}
+
+/* 5. Fix the "No parameters" text */
+.swagger-ui .parameters-container {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+}
+
+/* 6. Fix code blocks / schemas (the black area where JSON shows) */
+.swagger-ui .highlight-code, 
+.swagger-ui .microlight, 
+.swagger-ui .model-example {
+  background: #0b1120 !important; /* Even darker for contrast */
+  border: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+/* 7. Fix the "Code", "Description", "Links" table headers */
+.swagger-ui table thead tr td, 
+.swagger-ui table thead tr th {
+  color: #f8fafc !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+/* 8. Fix the "Success" text and links */
+.swagger-ui .response-col_status {
+  color: #10b981 !important; /* Green for success */
+}
+.swagger-ui .response-col_links a {
+  color: #3b82f6 !important;
+}
+
+/* 9. Fix the "Media type" text */
+.swagger-ui .opblock-body .opblock-section-header label {
+  color: #cbd5e1 !important;
+}
+
+/* =========================================
+   FIX ICON COLORS (Locks, Arrows, Copy Button)
+   ========================================= */
+
+/* 1. The Lock and Arrow icons inside the endpoint rows */
+.swagger-ui .opblock-summary-control svg,
+.swagger-ui .opblock-summary-control svg path,
+.swagger-ui .authorization__btn svg,
+.swagger-ui .authorization__btn svg path {
+  fill: #94a3b8 !important; /* Soft grey-white */
+}
+
+/* Hover effect for them */
+.swagger-ui .opblock-summary-control:hover svg,
+.swagger-ui .opblock-summary-control:hover svg path,
+.swagger-ui .authorization__btn:hover svg,
+.swagger-ui .authorization__btn:hover svg path {
+  fill: #f8fafc !important;
+}
+
+/* 2. The Copy Button (The grey box in your screenshot) */
+.swagger-ui .copy-to-clipboard {
+  background: transparent !important; /* Removes the grey background */
+  border: 1px solid transparent !important;
+}
+
+.swagger-ui .copy-to-clipboard:hover {
+  background: #334155 !important; /* Adds a dark hover effect */
+}
+
+/* Make the copy icon itself soft white */
+.swagger-ui .copy-to-clipboard svg,
+.swagger-ui .copy-to-clipboard svg path {
+  fill: #94a3b8 !important;
+}
+
+.swagger-ui .copy-to-clipboard:hover svg,
+.swagger-ui .copy-to-clipboard:hover svg path {
+  fill: #f8fafc !important;
+}
+
+/* =========================================
+   FIX REMAINING BLACK ARROWS (STROKE COLOR)
+   ========================================= */
+
+/* Fix the Chevron arrow on the endpoint rows */
+.swagger-ui .opblock-summary-control svg,
+.swagger-ui .arrow svg {
+  stroke: #94a3b8 !important;
+}
+
+/* Fix the Tag toggle arrows (e.g., the big arrow next to "Users") */
+.swagger-ui .opblock-tag svg,
+.swagger-ui .expand-operation svg,
+.swagger-ui .expand-methods svg {
+  stroke: #94a3b8 !important;
+  fill: #94a3b8 !important;
+}
+
+/* Hover effects */
+.swagger-ui .opblock-summary-control:hover svg,
+.swagger-ui .arrow:hover svg,
+.swagger-ui .opblock-tag:hover svg,
+.swagger-ui .expand-operation:hover svg {
+  stroke: #f8fafc !important;
+  fill: #f8fafc !important;
+}
+
+.opblock-control-arrow {
+  color: #f8fafc !important;
+}
+
+.swagger-ui .opblock-tag {
+  font-size: 16px !important;
+}
+
+.swagger-ui .opblock-tag small {
+  font-size: 10px !important;
+}
+
+/* =========================================
+   FORCE ENDPOINTS TO SHOW WHEN EXPANDED
+   ========================================= */
+
+/* Ensure the content container displays */
+.swagger-ui .operation-tag-content {
+  display: block !important;
+}
+
+/* Ensure the endpoint body shows up when open */
+.swagger-ui .opblock.is-open .opblock-body {
+  display: block !important;
+}

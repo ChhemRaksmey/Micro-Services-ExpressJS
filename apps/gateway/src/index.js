@@ -14,4 +14,4 @@ const services = discoverServices(
 );
 const app = createGatewayApp({ services });
 
-startServer(app, config.ports.gateway, "micro-service getway");
+startServer(app, config.ports.gateway, "api getway");

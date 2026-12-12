@@ -135,6 +135,10 @@ The services are available at:
 - Auth: `http://127.0.0.1:3001`
 - User: `http://127.0.0.1:3002`
 - File: `http://127.0.0.1:3003`
+- Swagger UI: `http://127.0.0.1:3000/api-documents`
+
+The Swagger UI is served by the gateway and starts automatically with
+`npm run dev` and `npm run start`.
 
 ## API endpoints
 

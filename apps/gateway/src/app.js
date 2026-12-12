@@ -1,5 +1,8 @@
 const { Buffer } = require("node:buffer");
+const fs = require("node:fs/promises");
+const path = require("node:path");
 const { URL } = require("node:url");
+const express = require("express");
 const {
   createApp,
   errorHandler,
@@ -55,6 +58,26 @@ function createProxy(targetUrl, routePrefix, stripPrefix = true) {
 
 function createGatewayApp({ services }) {
   const app = createApp();
+  const swaggerDirectory = path.resolve(__dirname, "../../../swagger");
+  const endpointsDirectory = path.join(swaggerDirectory, "endpoints");
+
+  app.get("/api-documents/endpoints/index.json", async (_req, res, next) => {
+    try {
+      const files = await fs.readdir(endpointsDirectory);
+      const endpointFiles = files
+        .filter((file) => file.endsWith(".json"))
+        .sort();
+
+      res.json(endpointFiles);
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.use(
+    "/api-documents",
+    express.static(swaggerDirectory)
+  );
 
   app.get("/health", (_req, res) => {
     res.json({ status: "ok", service: "gateway" });

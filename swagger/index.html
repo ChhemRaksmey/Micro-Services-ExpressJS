@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi-File API Docs</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <!-- Header is now just the title -->
+  <header>
+    <h1>📚 My API Portal</h1>
+  </header>
+
+  <div id="loading" style="text-align:center; padding: 50px; font-size: 1.2rem;">
+    ⏳ Loading API Documentation...
+  </div>
+
+  <!-- The main container for our custom UI and Swagger -->
+  <div id="custom-swagger-wrapper" style="display:none;">
+    
+    <!-- Moved Search Bar here (Top of endpoint list) -->
+    <div class="search-container">
+      <input type="text" id="search-bar" placeholder="🔍 Search endpoints (e.g., users, branches, post)..." />
+    </div>
+
+    <!-- Swagger UI injects here -->
+    <div id="swagger-ui"></div>
+  </div>
+
+  <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-bundle.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
